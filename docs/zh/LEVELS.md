@@ -31,4 +31,4 @@
 | L2  | 规划器、readability 专家、把工具输出变成评论                                                          | 少       |
 | L3  | 其余专家，以及复现                                                                                    | 最多     |
 
-目前只有 L0。按工具输出路由会随第一个 L1 工具一起实现，同时测量它相对完整专家组损失了什么（见[评估](EVALUATION.md#ablations)）。
+目前只有 L0。按工具输出路由会随第一个 L1 工具一起实现，同时测量它相对完整专家组损失了什么（见[评估](https://github.com/Pleasurecruise/eyeful-eval/blob/main/docs/EVALUATION.md#design)）。

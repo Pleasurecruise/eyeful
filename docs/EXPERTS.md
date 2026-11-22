@@ -20,7 +20,7 @@ runs each once over all of its groups, up to eight at a time. The standards name
 
 - The skeptic reviews the same groups as correctness but is not shown the plan.
 - The generalist runs only when named, as in `eyeful review generalist`, with every skill. It is the
-  single-agent baseline of the [evaluation](EVALUATION.md).
+  single-agent baseline of the [evaluation](https://github.com/Pleasurecruise/eyeful-eval/blob/main/docs/EVALUATION.md).
 - No expert covers performance yet ([Roadmap](ROADMAP.md)).
 - The tier picks the model only for claude (haiku, sonnet, opus). pi and codex use the model they
   are configured with; the cloud uses the one in pi's settings ([Agents and models](cloud/CLOUD.md#agents-and-models)).
@@ -196,4 +196,4 @@ You are the security expert on a code review. ...
 ```
 
 `area` is the decoration its comments carry. Adding an expert means adding a file; the
-[evaluation](EVALUATION.md#ablations) decides whether it stays.
+[evaluation](https://github.com/Pleasurecruise/eyeful-eval/blob/main/docs/EVALUATION.md#design) decides whether it stays.

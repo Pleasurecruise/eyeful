@@ -17,7 +17,7 @@ flowchart LR
 - **Works:** local reviews. `eyeful review`, `provider`, `connect`, `commit` and the desktop app run
   the whole workflow with your own coding agent ([Running locally](LOCAL.md)).
 - **In progress:** the evaluation, whose tooling is built and whose experiment has not run
-  ([Evaluation](EVALUATION.md)). Cloud reviews run each pull request in a GitHub Actions job and verify
+  ([Evaluation](https://github.com/Pleasurecruise/eyeful-eval/blob/main/docs/EVALUATION.md)). Cloud reviews run each pull request in a GitHub Actions job and verify
   in a sandbox container per review ([Running in the cloud](cloud/CLOUD.md)).
 - **Planned:** the L1 tools and the experts' own tools ([Roadmap](ROADMAP.md)).
 
@@ -53,7 +53,7 @@ How a review works:
 | [References](REFERENCES.md)                  | Standards and borrowed projects                    |
 | [Principles](PRINCIPLES.md)                  | The author's eight working principles              |
 
-How eyeful is measured: [Evaluation](EVALUATION.md).
+How eyeful is measured: [Evaluation](https://github.com/Pleasurecruise/eyeful-eval/blob/main/docs/EVALUATION.md).
 
 How the code is built:
 

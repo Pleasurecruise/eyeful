@@ -16,7 +16,7 @@
 | generalist  | 以上全部，独自完成         | strong   |
 
 - skeptic 审查和 correctness 相同的组，但看不到计划。
-- generalist 只在被点名时运行，比如 `eyeful review generalist`，并拥有全部 skill。它是[评估](EVALUATION.md)里的单 agent 基线。
+- generalist 只在被点名时运行，比如 `eyeful review generalist`，并拥有全部 skill。它是[评估](https://github.com/Pleasurecruise/eyeful-eval/blob/main/docs/EVALUATION.md)里的单 agent 基线。
 - 还没有专家覆盖性能（见[路线图](ROADMAP.md)）。
 - 只有 claude 会按档位选择模型（haiku、sonnet、opus）。pi 和 codex 用各自配置的模型；云端用 pi 设置里的那一个（见[agent 与模型](cloud/CLOUD.md#agents-and-models)）。
 
@@ -160,4 +160,4 @@ skills:
 You are the security expert on a code review. ...
 ```
 
-`area` 是它的评论带的修饰词。增加专家就是增加一个文件，是否保留由[评估](EVALUATION.md#ablations)决定。
+`area` 是它的评论带的修饰词。增加专家就是增加一个文件，是否保留由[评估](https://github.com/Pleasurecruise/eyeful-eval/blob/main/docs/EVALUATION.md#design)决定。

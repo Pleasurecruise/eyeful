@@ -13,7 +13,7 @@ flowchart LR
 ## 现状
 
 - **可用：** 本地审查。`eyeful review`、`provider`、`connect`、`commit` 和桌面应用用你自己的编码 agent 运行完整的工作流（见[本地运行](LOCAL.md)）。
-- **进行中：** 评估。工具已经写好，实验还没有运行（见[评估](EVALUATION.md)）。云端审查在 GitHub Actions 的 job 里逐个处理 pull request，并在每次审查的沙箱容器里验证（见[云端运行](cloud/CLOUD.md)）。
+- **进行中：** 评估。工具已经写好，实验还没有运行（见[评估](https://github.com/Pleasurecruise/eyeful-eval/blob/main/docs/EVALUATION.md)）。云端审查在 GitHub Actions 的 job 里逐个处理 pull request，并在每次审查的沙箱容器里验证（见[云端运行](cloud/CLOUD.md)）。
 - **规划中：** L1 工具和专家自己的工具（见[路线图](ROADMAP.md)）。
 
 ## 局限 {#limits}
@@ -43,7 +43,7 @@ flowchart LR
 | [参考资料](REFERENCES.md)     | 标准和借鉴的项目                    |
 | [原则](PRINCIPLES.md)         | 作者的八条工作原则                  |
 
-eyeful 怎样测量：[评估](EVALUATION.md)。
+eyeful 怎样测量：[评估](https://github.com/Pleasurecruise/eyeful-eval/blob/main/docs/EVALUATION.md)。
 
 代码怎样构建：
 

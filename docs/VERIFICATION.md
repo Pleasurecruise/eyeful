@@ -32,7 +32,7 @@ boundary is, the same test becomes a `question` for the author.
 A failing test shows that the code and the test disagree, not that the test is right. Each
 reproduction therefore declares its oracle: where the expected behaviour comes from. The four kinds
 are those of Barr et al.'s survey of the oracle problem ([References](REFERENCES.md#testing)). Which
-of them may block is eyeful's own rule, and the [evaluation](EVALUATION.md#ablations) measures what
+of them may block is eyeful's own rule, and the [evaluation](https://github.com/Pleasurecruise/eyeful-eval/blob/main/docs/EVALUATION.md#design) measures what
 it changes.
 
 | Oracle      | In eyeful                                                               | Result   |
@@ -182,7 +182,7 @@ The judge starts on findings that have no test while the verifier runs, and read
 showed once it finishes. One judge reads the findings of one plan group together, at most eight at a
 time. A rejected finding is not removed: it stays in the feedback as `open`, folded
 under "Disputed" with the judge's reason. Execution tests the same claim, so the
-[evaluation](EVALUATION.md#configurations-and-conditions)'s conditions differ in evidence, not in what
+[evaluation](https://github.com/Pleasurecruise/eyeful-eval/blob/main/docs/EVALUATION.md#design)'s conditions differ in evidence, not in what
 counts as a defect.
 
 ## Findings as SARIF {#sarif}

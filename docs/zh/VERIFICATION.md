@@ -24,7 +24,7 @@ def test_expired_at_exact_boundary():
 
 ## 判定依据 {#oracle}
 
-测试失败只说明代码和测试对不上，不说明测试是对的。所以每个复现都要声明它的判定依据（oracle）：期望行为从哪里来。四个种类取自 Barr 等人关于测试预言问题的综述（见[参考资料](REFERENCES.md#testing)）。哪几种可以阻塞是 eyeful 自己的规则，它带来的变化由[评估](EVALUATION.md#ablations)来衡量。
+测试失败只说明代码和测试对不上，不说明测试是对的。所以每个复现都要声明它的判定依据（oracle）：期望行为从哪里来。四个种类取自 Barr 等人关于测试预言问题的综述（见[参考资料](REFERENCES.md#testing)）。哪几种可以阻塞是 eyeful 自己的规则，它带来的变化由[评估](https://github.com/Pleasurecruise/eyeful-eval/blob/main/docs/EVALUATION.md#design)来衡量。
 
 | 判定依据    | 在 eyeful 里                                       | 结果     |
 | ----------- | -------------------------------------------------- | -------- |
@@ -125,7 +125,7 @@ def test_expired_at_exact_boundary():
 2. 是这次改动引入或暴露的；
 3. 它改变了可观察的行为，或违反了明文约定。
 
-验证器运行时，裁判就开始读没有测试的发现，验证器结束后再读测试没能证明的那些。一个裁判一起阅读计划里同一个分组的发现，一次最多八条。被否定的发现不会被删除：它以 `open` 留在反馈里，折叠在 “Disputed” 下，旁边是裁判的理由。执行检验的是同一个判断，所以[评估](EVALUATION.md#configurations-and-conditions)里各条件的差别在于证据，而不在于什么算缺陷。
+验证器运行时，裁判就开始读没有测试的发现，验证器结束后再读测试没能证明的那些。一个裁判一起阅读计划里同一个分组的发现，一次最多八条。被否定的发现不会被删除：它以 `open` 留在反馈里，折叠在 “Disputed” 下，旁边是裁判的理由。执行检验的是同一个判断，所以[评估](https://github.com/Pleasurecruise/eyeful-eval/blob/main/docs/EVALUATION.md#design)里各条件的差别在于证据，而不在于什么算缺陷。
 
 ## 用 SARIF 保存发现 {#sarif}
 

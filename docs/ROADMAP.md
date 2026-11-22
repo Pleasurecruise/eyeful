@@ -41,7 +41,7 @@ Exit criteria:
 
 ## v1.1: Evaluation (in progress)
 
-The experiment that measures v1.0 ([Evaluation](EVALUATION.md)), run from the command line against
+The experiment that measures v1.0 ([Evaluation](https://github.com/Pleasurecruise/eyeful-eval/blob/main/docs/EVALUATION.md)), run from the command line against
 public datasets. The desktop app gets no new features until this is done. Cloud review is under way
 in v2.0.
 

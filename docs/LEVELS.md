@@ -40,4 +40,4 @@ The plan is to start an agent only when a cheaper check has found something for 
 | L3    | The other experts, and reproduction                                                                   | most       |
 
 Only L0 exists. Routing by tool output comes with the first L1 tool, together with a measurement of
-what it loses against the full panel ([Evaluation](EVALUATION.md#ablations)).
+what it loses against the full panel ([Evaluation](https://github.com/Pleasurecruise/eyeful-eval/blob/main/docs/EVALUATION.md#design)).

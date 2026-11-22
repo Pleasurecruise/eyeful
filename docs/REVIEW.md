@@ -84,7 +84,7 @@ When a cloud review runs and how a re-run behaves is in [Review lifecycle](cloud
 ## Known gaps {#known-gaps}
 
 - What the panel adds over one agent, and how eyeful compares with other reviewers, is not yet
-  measured ([Evaluation](EVALUATION.md)).
+  measured ([Evaluation](https://github.com/Pleasurecruise/eyeful-eval/blob/main/docs/EVALUATION.md)).
 - No tool runs. The checks planned to run before and beside the experts are not built
   ([Levels](LEVELS.md#planned)).
 - The skills are unmeasured. Every expert now gets its skills in the prompt, and no run has been

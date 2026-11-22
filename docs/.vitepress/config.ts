@@ -29,8 +29,7 @@ const groups = [
 	],
 	['ARCHITECTURE', 'DEVELOPMENT', 'STYLEGUIDE', 'CONFIGURATION'],
 	['cloud/CLOUD', 'cloud/SERVER', 'cloud/SCHEDULING', 'cloud/DEPLOYMENT'],
-	['ROADMAP'],
-	['EVALUATION']
+	['ROADMAP']
 ];
 
 function sidebar(prefix: string, titles: string[], labels: string[][]): DefaultTheme.Sidebar {
@@ -81,7 +80,7 @@ export default defineConfig({
 			themeConfig: {
 				sidebar: sidebar(
 					'',
-					['How eyeful reviews', 'How the code is built', 'The cloud', 'Plan', 'Evaluation'],
+					['How eyeful reviews', 'How the code is built', 'The cloud', 'Plan'],
 					[
 						[
 							'Overview',
@@ -103,8 +102,7 @@ export default defineConfig({
 							'Configuration reference'
 						],
 						['Running in the cloud', 'The action', 'Review lifecycle', 'Deployment'],
-						['Roadmap'],
-						['Evaluation']
+						['Roadmap']
 					]
 				)
 			}
@@ -117,7 +115,7 @@ export default defineConfig({
 			themeConfig: {
 				sidebar: sidebar(
 					'/zh',
-					['项目思路', '项目框架', '云端', '计划', '评估'],
+					['项目思路', '项目框架', '云端', '计划'],
 					[
 						[
 							'eyeful 是什么',
@@ -134,8 +132,7 @@ export default defineConfig({
 						],
 						['整体架构', '本地开发', '代码规范与评审', '配置项参考'],
 						['云端运行', 'Action 程序', '审查生命周期', '部署上线'],
-						['版本路线图'],
-						['效果评测']
+						['版本路线图']
 					]
 				),
 				outline: { label: '本页目录' },

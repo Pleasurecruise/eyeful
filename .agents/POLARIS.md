@@ -40,5 +40,5 @@ its own hard measures.
 - A re-run of a review's job never posts what the review already posted.
 
 A change may improve one outcome without a numeric before/after result. Hard measures are release
-gates and may never regress. Outcomes are measured as [Evaluation](../docs/EVALUATION.md) describes;
+gates and may never regress. Outcomes are measured as [Evaluation](https://github.com/Pleasurecruise/eyeful-eval/blob/main/docs/EVALUATION.md) describes;
 other documents name this file instead of restating a hard measure.
