@@ -41,7 +41,7 @@
 	>
 		<ul class="px-2 pb-2">
 			{#each shown as e (e.path)}
-				{@const slash = e.path.lastIndexOf('/')}
+				{const slash = $derived(e.path.lastIndexOf('/'))}
 				<li>
 					<button
 						type="button"
@@ -54,9 +54,9 @@
 						onclick={() => onselect(e.path)}
 					>
 						<span class="flex min-w-0 flex-1">
-							<span class="min-w-0 truncate text-muted-foreground"
-								>{e.path.slice(0, slash + 1)}</span
-							>
+							<span class="min-w-0 truncate text-muted-foreground">
+								{e.path.slice(0, slash + 1)}
+							</span>
 							<span class="max-w-full shrink-0 truncate">{e.path.slice(slash + 1)}</span>
 						</span>
 						<span class={cn('shrink-0 font-mono text-xs', marks[e.status].class)}>

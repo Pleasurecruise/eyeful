@@ -59,12 +59,11 @@ strings in. A message added to `en.json` is added to `zh.json` in the same chang
 
 - Vite+ 1.2.0 was set up with `vp migrate`. The pnpm catalog aliases `vite` to
   `@voidzero-dev/vite-plus-core`.
-- Type checks run on TypeScript 7.0.2 (`@typescript/native`, `svelte-check --tsgo`). `typescript`
-  stays at 6.0.3, because `svelte-kit sync` needs its JS API, and it is excluded
-  from `pnpm update`.
-- VitePress is at 2.0.0-alpha.20. Version 1.6.4 fails under Vite+ because it calls the removed
+- `svelte-check` runs on TypeScript 6.0.3, which `svelte-kit sync` also needs for its JS API, so
+  `typescript` is excluded from `pnpm update`. Do not add `--tsgo`: with TypeScript 7.1 it rewrites
+  Svelte's types in `node_modules`, and `vp check` then fails.
+- VitePress is at 2.0.0-alpha.21. Version 1.6.4 fails under Vite+ because it calls the removed
   `transformWithEsbuild`, while 2.x targets the current Vite.
-- Wails v3.0.0-beta.30 has no stable release yet.
 - Project tools are Go tools, and mise installs only toolchains. The `wails3` CLI is a `tool` line in
   `apps/desktop/go.mod`,
   so it always matches the Wails library. `tools:wails` builds it into `.tools/bin` (ignored by git),
@@ -89,7 +88,7 @@ pnpm dlx shadcn-svelte@1.7.0 add <component>             # in packages/ui
 
 The only changes made on top of the generated code are these:
 
-- In both: exact versions, `@typescript/native`, `typecheck` with `--tsgo`; `vite.config.ts`
+- In both: exact versions; `vite.config.ts`
   imports from `vite-plus`; `.npmrc`, `.vscode` and the template README removed.
 - In `apps/desktop/frontend`: name `@eyeful/desktop`, `@eyeful/ui`, `@wailsio/runtime`;
   `tailwindcss()`; `router: { type: 'hash' }`; adapter output in `dist/` and `touch dist/.gitkeep`

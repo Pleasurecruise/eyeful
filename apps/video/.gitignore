@@ -1,0 +1,6 @@
+footage/raw/
+footage/*.mp4
+renders/
+.hyperframes/
+.thumbnails/
+.waveform-cache/

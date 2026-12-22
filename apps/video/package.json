@@ -1,0 +1,20 @@
+{
+	"name": "@eyeful/video",
+	"private": true,
+	"license": "AGPL-3.0-only",
+	"type": "module",
+	"scripts": {
+		"preview": "npx --yes hyperframes@0.10.30 preview",
+		"check": "npx --yes hyperframes@0.10.30 check",
+		"render": "npx --yes hyperframes@0.10.30 render",
+		"takes": "node scripts/takes.ts",
+		"data": "node scripts/data.ts",
+		"soundtrack": "node scripts/soundtrack.ts",
+		"typecheck": "tsc -p tsconfig.json"
+	},
+	"devDependencies": {
+		"@playwright/test": "1.66.1",
+		"@types/node": "26.6.12",
+		"@typescript/native": "npm:typescript@7.1.2"
+	}
+}

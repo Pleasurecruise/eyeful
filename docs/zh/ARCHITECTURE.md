@@ -68,6 +68,7 @@ eyeful 没有自己的 agent 循环。agent 在云端跑在 pi 里，在本地�
 | `apps/desktop/frontend`                                              | 桌面端的 SvelteKit 前端及其 Wails 绑定                      |
 | `packages/ui`                                                        | 桌面端的组件：diff 视图、文件树、主题                       |
 | `packages/pulls`                                                     | 从 `@pulls.review/core` 构建 `workflow/pulls/core.js`       |
+| `apps/video`                                                         | 工作流演示视频（HyperFrames），录自回放的已保存 run         |
 | `workflow`                                                           | 审查编排：分拣、计划检查、专家、验证器、汇总、预算、检查点  |
 | `workflow/prompts`                                                   | 专家和角色的提示词、vendored 的 skill                       |
 | `workflow/pulls`                                                     | 打包成 `core.js` 的 `@pulls.review/core`，用 moejs 运行     |

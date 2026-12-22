@@ -75,8 +75,8 @@ Unsafe patterns, from [Effective Go](https://go.dev/doc/effective_go),
 - Start from the official scaffold and change only what eyeful needs.
 - Vite+ runs everything: `vp dev`, `vp build`, `vp fmt` (Oxfmt), `vp lint` (type-aware Oxlint),
   `vp check`. Settings live in the root `vite.config.ts`.
-- Types are checked with TypeScript 7. Types for Go services come from the Wails bindings, never
-  hand-written.
+- Types are checked with TypeScript 7, Svelte files with [TypeScript 6](DEVELOPMENT.md#toolchain-notes).
+  Types for Go services come from the Wails bindings, never hand-written.
 - No `any`, non-null assertions or casts that skip validation.
 
 ## Security

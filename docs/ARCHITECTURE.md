@@ -79,6 +79,7 @@ programs; a depguard rule in `.golangci.yml` keeps `cmd/eyeful` off `internal/`.
 | `apps/desktop/frontend`                                              | The desktop's SvelteKit frontend and its Wails bindings                                   |
 | `packages/ui`                                                        | The desktop's components: diff view, file tree, theme                                     |
 | `packages/pulls`                                                     | Builds `workflow/pulls/core.js` from `@pulls.review/core`                                 |
+| `apps/video`                                                         | The workflow demo film (HyperFrames), recorded from a replayed saved run                  |
 | `workflow`                                                           | Review orchestration: triage, plan check, experts, verifier, summary, budget, checkpoints |
 | `workflow/prompts`                                                   | Expert and role prompts, vendored skills                                                  |
 | `workflow/pulls`                                                     | `@pulls.review/core` as `core.js`, run with moejs                                         |

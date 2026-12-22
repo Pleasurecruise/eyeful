@@ -60,7 +60,7 @@
 
 - 从官方脚手架开始，只修改 eyeful 需要的部分。
 - 一切都由 Vite+ 运行：`vp dev`、`vp build`、`vp fmt`（Oxfmt）、`vp lint`（类型感知的 Oxlint）、`vp check`。配置都在根目录的 `vite.config.ts`。
-- 类型检查使用 TypeScript 7。Go 服务的类型来自 Wails 绑定，不手写。
+- 类型检查使用 TypeScript 7，Svelte 文件用 [TypeScript 6](DEVELOPMENT.md#toolchain-notes)。Go 服务的类型来自 Wails 绑定，不手写。
 - 不使用 `any`、非空断言，也不用类型转换绕过校验。
 
 ## 安全要求

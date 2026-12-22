@@ -17,22 +17,21 @@
 		"build": "vp build && node -e \"require('node:fs').writeFileSync('dist/.gitkeep', '')\"",
 		"build:dev": "vp build --mode development && node -e \"require('node:fs').writeFileSync('dist/.gitkeep', '')\"",
 		"prepare": "svelte-kit sync && paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --emit-ts-declarations",
-		"typecheck": "svelte-kit sync && svelte-check --tsgo --tsconfig ./tsconfig.json"
+		"typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
 	},
 	"dependencies": {
 		"@eyeful/ui": "workspace:*",
-		"@lucide/svelte": "1.77.0",
+		"@lucide/svelte": "1.94.0",
 		"@wailsio/runtime": "3.1.0"
 	},
 	"devDependencies": {
 		"@inlang/paraglide-js": "catalog:",
 		"@sveltejs/adapter-static": "4.0.1",
-		"@sveltejs/kit": "3.4.0",
-		"@sveltejs/vite-plugin-svelte": "7.3.1",
+		"@sveltejs/kit": "3.5.3",
+		"@sveltejs/vite-plugin-svelte": "7.4.0",
 		"@tailwindcss/vite": "4.3.5",
-		"@typescript/native": "npm:typescript@7.0.2",
 		"svelte": "catalog:",
-		"svelte-check": "4.7.8",
+		"svelte-check": "4.8.1",
 		"tailwindcss": "4.3.5",
 		"typescript": "6.0.3",
 		"vite": "catalog:",

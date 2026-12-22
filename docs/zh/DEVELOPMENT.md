@@ -45,9 +45,8 @@ workflow 的触发和权限见[部署](cloud/DEPLOYMENT.md#turn-on-reviews)。
 ## 工具链说明 {#toolchain-notes}
 
 - Vite+ 1.2.0 通过 `vp migrate` 接入。pnpm catalog 把 `vite` 指向 `@voidzero-dev/vite-plus-core`。
-- 类型检查用 TypeScript 7.0.2（`@typescript/native`、`svelte-check --tsgo`）。`typescript` 保持在 6.0.3，因为 `svelte-kit sync` 要用它的 JS API；它不参与 `pnpm update`。
-- VitePress 用的是 2.0.0-alpha.20。1.6.4 在 Vite+ 下会出错，因为它调用了已经移除的 `transformWithEsbuild`，2.x 则适配当前的 Vite。
-- Wails v3.0.0-beta.30 还没有正式版。
+- `svelte-check` 用 TypeScript 6.0.3，`svelte-kit sync` 也要用它的 JS API，所以 `typescript` 不参与 `pnpm update`。不要加 `--tsgo`：在 TypeScript 7.1 下它会改写 `node_modules` 里 Svelte 的类型，之后 `vp check` 会失败。
+- VitePress 用的是 2.0.0-alpha.21。1.6.4 在 Vite+ 下会出错，因为它调用了已经移除的 `transformWithEsbuild`，2.x 则适配当前的 Vite。
 - 项目用到的工具都是 Go 工具，mise 只安装工具链。`wails3` 命令行写在 `apps/desktop/go.mod` 的 `tool` 中，版本始终和 Wails 库一致。`tools:wails` 把它构建到 `.tools/bin`（不进 git），`mise.toml` 只在仓库目录内把这个目录加进 `PATH`，因为 Wails 的 Taskfile 会调用 `wails3`。桌面端的任务会先执行它。
 
 ## 重新生成前端
@@ -68,7 +67,7 @@ pnpm dlx shadcn-svelte@1.7.0 add <component>             # in packages/ui
 
 在生成结果之上只做了下面这些修改：
 
-- 两者都有：使用精确版本、`@typescript/native`、带 `--tsgo` 的 `typecheck`；`vite.config.ts` 从 `vite-plus` 导入；删除 `.npmrc`、`.vscode` 和模板自带的 README。
+- 两者都有：使用精确版本；`vite.config.ts` 从 `vite-plus` 导入；删除 `.npmrc`、`.vscode` 和模板自带的 README。
 - `apps/desktop/frontend`：包名 `@eyeful/desktop`，使用 `@eyeful/ui` 和 `@wailsio/runtime`；`tailwindcss()`；`router: { type: 'hash' }`；adapter 输出到 `dist/`，`build` 之后执行 `touch dist/.gitkeep`（`go:embed` 要求目录存在）；按 `sv add paraglide` 的方式接入 Paraglide，但去掉它的服务端 hook 和 URL 策略，因为应用是静态的；`#bindings/*` 导入；供 `wails3 dev` 使用的 `build:dev`；审查页面。这里必须用 hash 路由，因为 Wails 从 `wails://` 提供页面，它的 origin 是 `null`。
 - `apps/desktop/build`：名称、标识符和版本来自 `config.yml` 的 `info`，由 `wails3 task common:update:build-assets` 写入 `Info.plist`、`Info.dev.plist` 以及 Windows 和 Linux 的清单，这些文件不手动修改。绑定生成时不带 `-i`。
 - `packages/ui`：包名 `@eyeful/ui`；删除模板的演示页面 `src/routes`；使用 `#lib` 子路径导入，因为 shadcn 命令行在 `$app/tsconfig` 下不接受 `$lib`；`prepare` 时用 `svelte-package` 构建 `dist/`；`src/lib/index.ts` 重新导出各组件、`mode-watcher` 和 `svelte-sonner`。`src/lib/components/ui` 只放 `shadcn-svelte add` 生成的组件，不做修改，不参与 Oxlint 检查，因为 Oxlint 读不了它们的 `.svelte` 导出，改由 svelte-check 覆盖。eyeful 自己的组件（diff 视图、文件树和文件列表）放在旁边的 `src/lib/components`。

@@ -4,9 +4,9 @@ go 1.27.1
 
 require (
 	github.com/MoeForge/moejs v0.1.1
-	github.com/bmatcuk/doublestar/v4 v4.10.4
+	github.com/bmatcuk/doublestar/v4 v4.10.7
 	github.com/owenrumney/go-sarif/v3 v3.3.2
-	github.com/sourcegraph/go-diff v0.10.0
+	github.com/sourcegraph/go-diff v0.13.0
 	go.yaml.in/yaml/v3 v3.0.6
 	golang.org/x/sync v0.25.0
 )

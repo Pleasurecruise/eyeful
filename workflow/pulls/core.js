@@ -7,12 +7,14 @@ var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 var __copyProps = (to, from, except, desc) => {
-	if (from && typeof from === "object" || typeof from === "function") for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-		key = keys[i];
-		if (!__hasOwnProp.call(to, key) && key !== except) __defProp(to, key, {
-			get: ((k) => from[k]).bind(null, key),
-			enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
-		});
+	if (from && typeof from === "object" || typeof from === "function") {
+		for (let key of __getOwnPropNames(from)) if (!__hasOwnProp.call(to, key) && key !== except) {
+			desc = __getOwnPropDesc(from, key);
+			__defProp(to, key, {
+				get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+				enumerable: !desc || desc.enumerable
+			});
+		}
 	}
 	return to;
 };
@@ -136,9 +138,11 @@ function _standardSchema(schema) {
 function getDotPath(issue) {
 	if (issue.path) {
 		let key = "";
-		for (const item of issue.path) if (typeof item.key === "string" || typeof item.key === "number") if (key) key += `.${item.key}`;
-		else key += item.key;
-		else return null;
+		let separator = "";
+		for (const item of issue.path) if (typeof item.key === "string" || typeof item.key === "number") {
+			key += `${separator}${item.key}`;
+			separator = ".";
+		} else return null;
 		return key;
 	}
 	return null;
@@ -279,8 +283,9 @@ function object(entries$1, message$1) {
 				dataset.value = {};
 				for (const key in this.entries) {
 					const valueSchema = this.entries[key];
-					if (key in input || (valueSchema.type === "exact_optional" || valueSchema.type === "optional" || valueSchema.type === "nullish") && valueSchema.default !== void 0) {
-						const value$1 = key in input ? input[key] : /* @__PURE__ */ getDefault(valueSchema);
+					const isKeyPresent = key in input;
+					if (isKeyPresent || (valueSchema.type === "exact_optional" || valueSchema.type === "optional" || valueSchema.type === "nullish") && valueSchema.default !== void 0) {
+						const value$1 = isKeyPresent ? input[key] : /* @__PURE__ */ getDefault(valueSchema);
 						const valueDataset = valueSchema["~run"]({ value: value$1 }, config$1);
 						if (valueDataset.issues) {
 							const pathItem = {
@@ -435,7 +440,7 @@ function summarize(issues) {
 	}
 	return summary;
 }
-// ../../node_modules/.pnpm/@pulls.review+core@0.3.4_@aws-sdk+credential-provider-node@3.972.97_@smithy+signature-v_b3807134dcefb9c670b0a49c3da57177/node_modules/@pulls.review/core/dist/analyze-D-y_E6as.js
+// ../../node_modules/.pnpm/@pulls.review+core@0.3.6_@smithy+signature-v4@5.7.6_google-auth-library@10.9.1_typescript@7.1.2_ws@8.23.4_zod@4.6.7/node_modules/@pulls.review/core/dist/analyze-D-y_E6as.js
 /**
 * Review-comment threads and review summaries for a GitHub PR, in the same
 * valibot-schema-first style as `diff.ts`. Sides use pierre's vocabulary
@@ -521,15 +526,6 @@ var SubmittedGroupLeafSchema = /* @__PURE__ */ object({
 	fileNotes: /* @__PURE__ */ optional(/* @__PURE__ */ pipe(/* @__PURE__ */ array(FileNoteSchema), /* @__PURE__ */ description("Optional notes about a whole file. Add one only where it saves the reviewer time; never explain the obvious. Most files need none."))),
 	lineNotes: /* @__PURE__ */ optional(/* @__PURE__ */ pipe(/* @__PURE__ */ array(LineNoteSchema), /* @__PURE__ */ description("Optional notes about one specific line. Same bar as fileNotes; prefer a line note when the point is about one spot in the diff.")))
 });
-/**
-* The stored/shared shape: results cached or shared before `category` existed lack it,
-* so only the llm adapter's tool schema (`SubmittedGroupLeafSchema`) requires it. The
-* view falls back to 'other'.
-*/
-var DiffGroupLeafSchema = /* @__PURE__ */ object({
-	...SubmittedGroupLeafSchema.entries,
-	category: /* @__PURE__ */ optional(SubmittedGroupLeafSchema.entries.category)
-});
 /** Adds the single allowed nesting level to a leaf shape (depth capped at 2 total: root -> children). */
 function withChildren(leaf) {
 	return /* @__PURE__ */ object({
@@ -537,13 +533,16 @@ function withChildren(leaf) {
 		children: /* @__PURE__ */ optional(/* @__PURE__ */ pipe(/* @__PURE__ */ array(leaf), /* @__PURE__ */ description("Rarely needed; omit by default. One extra level of nesting, only to split a very large group into clearly distinct sub-areas. Children cannot have children of their own.")))
 	});
 }
-var DiffGroupSchema = withChildren(DiffGroupLeafSchema);
+var DiffGroupSchema = withChildren(/* @__PURE__ */ object({
+	...SubmittedGroupLeafSchema.entries,
+	category: /* @__PURE__ */ optional(SubmittedGroupLeafSchema.entries.category)
+}));
 ({ ...(/* @__PURE__ */ object({
 	overallSummary: /* @__PURE__ */ optional(/* @__PURE__ */ pipe(/* @__PURE__ */ string(), /* @__PURE__ */ description("Short paragraph summarizing the whole PR for a reviewer, rendered as Markdown."))),
 	groups: /* @__PURE__ */ array(DiffGroupSchema),
 	schemaVersion: /* @__PURE__ */ number()
 })).entries });
-// ../../node_modules/.pnpm/@pulls.review+core@0.3.4_@aws-sdk+credential-provider-node@3.972.97_@smithy+signature-v_b3807134dcefb9c670b0a49c3da57177/node_modules/@pulls.review/core/dist/rules-danFA5kH.js
+// ../../node_modules/.pnpm/@pulls.review+core@0.3.6_@smithy+signature-v4@5.7.6_google-auth-library@10.9.1_typescript@7.1.2_ws@8.23.4_zod@4.6.7/node_modules/@pulls.review/core/dist/rules-danFA5kH.js
 /**
 * Generated/lockfile-style output - shared with `noisy-files.ts`, which collapses
 * these by default in the diff view, so the two "this file is noise" notions
@@ -560,7 +559,7 @@ var GENERATED_PATTERNS = [
 	"**/*.lock",
 	"**/drizzle/meta/**"
 ];
-// ../../node_modules/.pnpm/@pulls.review+core@0.3.4_@aws-sdk+credential-provider-node@3.972.97_@smithy+signature-v_b3807134dcefb9c670b0a49c3da57177/node_modules/@pulls.review/core/dist/locales.js
+// ../../node_modules/.pnpm/@pulls.review+core@0.3.6_@smithy+signature-v4@5.7.6_google-auth-library@10.9.1_typescript@7.1.2_ws@8.23.4_zod@4.6.7/node_modules/@pulls.review/core/dist/locales.js
 /**
 * The languages the UI and the LLM's summaries can be in. `name` is the English name
 * the analysis prompt uses (the prompt itself stays English), `native` is what the
@@ -856,7 +855,7 @@ var require_scan = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return code === CHAR_FORWARD_SLASH || code === CHAR_BACKWARD_SLASH;
 	};
 	var depth = (token) => {
-		if (token.isPrefix !== true) token.depth = token.isGlobstar ? Infinity : 1;
+		if (token.isPrefix !== true) token.depth = token.isGlobstar ? 1e400 : 1;
 	};
 	/**
 	* Quickly scans a glob pattern and returns an object with a handful of
@@ -2531,7 +2530,7 @@ var require_picomatch$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	*/
 	module.exports = picomatch;
 }));
-// ../../node_modules/.pnpm/@valibot+to-json-schema@1.8.0_valibot@1.5.0_typescript@7.0.2_/node_modules/@valibot/to-json-schema/dist/index.mjs
+// ../../node_modules/.pnpm/@valibot+to-json-schema@1.8.1_valibot@1.6.0_typescript@7.1.2_/node_modules/@valibot/to-json-schema/dist/index.mjs
 var import_picomatch = /* @__PURE__ */ __toESM((/* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var pico = require_picomatch$1();
 	var utils = require_utils();
@@ -3030,7 +3029,7 @@ function convertSchema(jsonSchema, valibotSchema, config, context, skipRef = fal
 		let startIndex = 0;
 		let stopIndex = flatPipe.length - 1;
 		if (config?.typeMode === "input") {
-			const inputStopIndex = flatPipe.slice(1).findIndex((item) => item.kind === "schema" || item.kind === "transformation" && (item.type === "find_item" || item.type === "parse_json" || item.type === "raw_transform" || item.type === "reduce_items" || item.type === "stringify_json" || item.type === "to_bigint" || item.type === "to_boolean" || item.type === "to_date" || item.type === "to_number" || item.type === "to_string" || item.type === "transform"));
+			const inputStopIndex = flatPipe.slice(1).findIndex((item) => item.kind === "schema" || item.kind === "transformation" && (item.type === "find_item" || item.type === "map_items" || item.type === "parse_boolean" || item.type === "parse_json" || item.type === "raw_transform" || item.type === "reduce_items" || item.type === "stringify_json" || item.type === "to_bigint" || item.type === "to_boolean" || item.type === "to_date" || item.type === "to_number" || item.type === "to_string" || item.type === "transform"));
 			if (inputStopIndex !== -1) stopIndex = inputStopIndex;
 		} else if (config?.typeMode === "output") {
 			const outputStartIndex = flatPipe.findLastIndex((item) => item.kind === "schema");
@@ -3226,7 +3225,7 @@ function toJsonSchema(schema, config) {
 	if (context.referenceMap.size) jsonSchema.$defs = context.definitions;
 	return jsonSchema;
 }
-// ../../node_modules/.pnpm/@pulls.review+core@0.3.4_@aws-sdk+credential-provider-node@3.972.97_@smithy+signature-v_b3807134dcefb9c670b0a49c3da57177/node_modules/@pulls.review/core/dist/llm.js
+// ../../node_modules/.pnpm/@pulls.review+core@0.3.6_@smithy+signature-v4@5.7.6_google-auth-library@10.9.1_typescript@7.1.2_ws@8.23.4_zod@4.6.7/node_modules/@pulls.review/core/dist/llm.js
 var isGeneratedPath = (0, import_picomatch.default)(GENERATED_PATTERNS);
 /** Renders a set of files as compact diff text for a prompt - the model-facing view of a patch. */
 function renderFilesAsText(files) {
@@ -3377,7 +3376,7 @@ function describeCoverageIssues(issues, fix) {
 	return lines.join("\n");
 }
 toJsonSchema(AnalysisSchema);
-// ../../node_modules/.pnpm/@pulls.review+core@0.3.4_@aws-sdk+credential-provider-node@3.972.97_@smithy+signature-v_b3807134dcefb9c670b0a49c3da57177/node_modules/@pulls.review/core/dist/patch-parser.js
+// ../../node_modules/.pnpm/@pulls.review+core@0.3.6_@smithy+signature-v4@5.7.6_google-auth-library@10.9.1_typescript@7.1.2_ws@8.23.4_zod@4.6.7/node_modules/@pulls.review/core/dist/patch-parser.js
 var GIT_DIFF_HEADER_RE = /^diff --git a\/.* b\/(.*)$/;
 /** Git quotes a path holding a tab, newline, `"` or `\` (and, without `core.quotePath=false`, any non-ASCII byte). */
 var QUOTED_GIT_DIFF_HEADER_RE = /^diff --git "a\/(?:[^"\\]|\\.)*" "b\/((?:[^"\\]|\\.)*)"$/;

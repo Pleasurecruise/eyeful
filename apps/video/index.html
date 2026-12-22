@@ -1,0 +1,2241 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=1920, height=1080" />
+		<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+		<script src="cuts.js"></script>
+		<script src="footage/takes.js"></script>
+		<script src="footage/run.js"></script>
+		<style>
+			@font-face {
+				font-family: 'Inter';
+				font-weight: 100 900;
+				src: url('assets/fonts/inter-latin-wght-normal.woff2') format('woff2');
+			}
+			:root {
+				--bg: #111318;
+				--panel: #1a1d24;
+				--line: #2c313a;
+				--text: #e8eaed;
+				--muted: #9aa3ad;
+				--blue: #338ced;
+				--good: #0aac23;
+				--bad: #dc3c3d;
+				--warn: #fbb315;
+				--sans: 'Inter', system-ui, sans-serif;
+				--mono: Menlo, 'SF Mono', monospace;
+			}
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+			html,
+			body {
+				width: 1920px;
+				height: 1080px;
+				overflow: hidden;
+				background: var(--bg);
+				color: var(--text);
+				font-family: var(--sans);
+			}
+			#root {
+				position: relative;
+				width: 100%;
+				height: 100%;
+				overflow: hidden;
+				background: var(--bg);
+			}
+			.clip {
+				position: absolute;
+				inset: 0;
+			}
+			.scene {
+				background: var(--bg);
+				z-index: 5;
+			}
+			.center {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				text-align: center;
+			}
+			h1 {
+				font: 650 56px/1.15 var(--sans);
+				letter-spacing: -0.02em;
+			}
+			.small {
+				font: 400 22px/1.4 var(--sans);
+				color: var(--muted);
+			}
+			code {
+				font-family: var(--mono);
+			}
+
+			#sub {
+				position: absolute;
+				left: 50%;
+				bottom: 40px;
+				z-index: 30;
+				max-width: 1560px;
+				padding: 12px 26px;
+				border-radius: 10px;
+				background: rgba(8, 9, 12, 0.86);
+				color: #fff;
+				font: 500 34px/1.35 var(--sans);
+				text-align: center;
+				transform: translateX(-50%);
+				opacity: 0;
+			}
+			#sub code {
+				font-size: 0.92em;
+				color: #ffd27a;
+			}
+
+			#intro img {
+				width: 132px;
+				border-radius: 30px;
+			}
+			#intro .name {
+				margin-top: 26px;
+				font: 700 84px/1 var(--sans);
+				letter-spacing: -0.03em;
+			}
+			#intro .line {
+				margin-top: 22px;
+				font: 400 34px/1.4 var(--sans);
+				color: var(--muted);
+			}
+
+			#problem h1 {
+				position: absolute;
+				left: 140px;
+				top: 120px;
+			}
+			#comments {
+				position: absolute;
+				left: 140px;
+				top: 250px;
+				display: grid;
+				grid-template-columns: repeat(8, 176px);
+				gap: 20px;
+			}
+			.comment {
+				height: 132px;
+				padding: 18px;
+				border: 2px solid var(--line);
+				border-radius: 12px;
+				background: var(--panel);
+			}
+			.comment i {
+				display: block;
+				height: 10px;
+				margin-bottom: 14px;
+				border-radius: 5px;
+				background: #3a404b;
+			}
+			.comment i:nth-child(2) {
+				width: 80%;
+			}
+			.comment i:nth-child(3) {
+				width: 55%;
+			}
+			.comment b {
+				display: block;
+				font: 600 20px/1 var(--sans);
+				color: var(--good);
+				opacity: 0;
+			}
+			#problem .legend {
+				position: absolute;
+				left: 140px;
+				top: 600px;
+				font: 500 36px/1.4 var(--sans);
+			}
+			#problem .legend em {
+				font-style: normal;
+				color: var(--good);
+			}
+			#problem .small {
+				position: absolute;
+				left: 140px;
+				top: 668px;
+				max-width: 1300px;
+			}
+
+			#how h1 {
+				position: absolute;
+				left: 120px;
+				top: 90px;
+			}
+			.step {
+				position: absolute;
+				top: 220px;
+				width: 380px;
+			}
+			.step .n {
+				font: 600 22px/1 var(--sans);
+				color: var(--muted);
+			}
+			.step h2 {
+				margin: 12px 0 20px;
+				font: 600 32px/1.2 var(--sans);
+			}
+			.card {
+				padding: 20px 22px;
+				border: 1px solid var(--line);
+				border-radius: 12px;
+				background: var(--panel);
+				font: 400 21px/1.55 var(--mono);
+			}
+			.card div {
+				white-space: pre;
+			}
+			.card .del {
+				color: #ff8f88;
+			}
+			.card .add {
+				color: #5fd26d;
+			}
+			.chips {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 12px;
+			}
+			.chips span {
+				padding: 10px 16px;
+				border: 1px solid var(--line);
+				border-radius: 999px;
+				background: var(--panel);
+				font: 500 22px/1 var(--sans);
+			}
+			.chips span.dim {
+				color: var(--muted);
+				border-style: dashed;
+			}
+			.checks div {
+				display: flex;
+				align-items: center;
+				gap: 14px;
+				margin-bottom: 14px;
+				padding: 16px 18px;
+				border: 1px solid var(--line);
+				border-radius: 12px;
+				background: var(--panel);
+				font: 500 22px/1.3 var(--sans);
+			}
+			.checks b {
+				flex: none;
+				width: 34px;
+				height: 34px;
+				border-radius: 50%;
+				font: 700 20px/34px var(--sans);
+				text-align: center;
+				color: #fff;
+			}
+			.checks .x {
+				background: var(--bad);
+			}
+			.checks .v {
+				background: var(--good);
+			}
+			.checks small {
+				display: block;
+				font: 400 18px/1.3 var(--sans);
+				color: var(--muted);
+			}
+			.arrow {
+				position: absolute;
+				top: 330px;
+				width: 40px;
+				height: 2px;
+				background: var(--muted);
+			}
+			.arrow::after {
+				content: '';
+				position: absolute;
+				right: -2px;
+				top: -6px;
+				border: 7px solid transparent;
+				border-left: 10px solid var(--muted);
+				border-right: 0;
+			}
+			#outcome {
+				position: absolute;
+				left: 120px;
+				top: 720px;
+				display: flex;
+				gap: 28px;
+			}
+			#outcome div {
+				padding: 18px 24px;
+				border-radius: 12px;
+				font: 500 26px/1.3 var(--sans);
+				border: 1px solid var(--line);
+				background: var(--panel);
+			}
+			#outcome b {
+				margin-right: 10px;
+			}
+
+			.card-scene .tag {
+				font: 500 28px/1 var(--sans);
+				color: var(--muted);
+			}
+			.card-scene h1 {
+				margin-top: 22px;
+				font-size: 72px;
+			}
+			.card-scene .line {
+				margin-top: 22px;
+				max-width: 1200px;
+				font: 400 32px/1.4 var(--sans);
+				color: var(--muted);
+			}
+
+			#term {
+				position: absolute;
+				inset: 0;
+				z-index: 1;
+				visibility: hidden;
+				background: #0a0b0e;
+			}
+			#rig {
+				position: absolute;
+				left: 0;
+				top: 0;
+				width: 1440px;
+				height: 932px;
+				transform-origin: 0 0;
+				border-radius: 12px;
+				overflow: hidden;
+				border: 1px solid #30363d;
+				box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+			}
+			.chrome {
+				height: 32px;
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				padding: 0 14px;
+				background: #1f232a;
+				font: 500 15px/1 var(--sans);
+				color: var(--muted);
+			}
+			.chrome i {
+				width: 12px;
+				height: 12px;
+				border-radius: 50%;
+				background: #3d434d;
+			}
+			.chrome span {
+				margin-left: auto;
+				margin-right: auto;
+				transform: translateX(-30px);
+			}
+			.screen {
+				position: relative;
+				width: 1440px;
+				height: 900px;
+				background: #0d1117;
+			}
+			.screen video {
+				position: absolute;
+				inset: 0;
+				width: 1440px;
+				height: 900px;
+			}
+			#mark {
+				position: absolute;
+				left: 16px;
+				width: 1408px;
+				border: 2px solid #e3b341;
+				border-radius: 6px;
+				background: rgba(227, 179, 65, 0.08);
+				opacity: 0;
+			}
+			#replay {
+				position: absolute;
+				right: 26px;
+				top: 22px;
+				z-index: 2;
+				padding: 9px 16px;
+				border-radius: 8px;
+				background: #262b33;
+				font: 500 20px/1 var(--sans);
+				color: #d0d6dd;
+				opacity: 0;
+			}
+
+			#timeline h1 {
+				position: absolute;
+				left: 110px;
+				top: 70px;
+				font-size: 48px;
+			}
+			#timeline .small {
+				position: absolute;
+				left: 110px;
+				top: 140px;
+			}
+			#gantt {
+				position: absolute;
+				left: 110px;
+				top: 210px;
+				width: 1700px;
+				height: 760px;
+			}
+			.lane {
+				position: absolute;
+				left: 0;
+				width: 1700px;
+				height: 44px;
+				border-bottom: 1px solid #22262d;
+			}
+			.lane span {
+				font: 500 21px/44px var(--sans);
+				color: #c9ced5;
+			}
+			.bar {
+				position: absolute;
+				height: 32px;
+				border-radius: 4px;
+				background: var(--blue);
+				transform: scaleX(0);
+				transform-origin: 0 50%;
+				font: 600 17px/32px var(--sans);
+				color: #08121f;
+				padding-left: 10px;
+				white-space: nowrap;
+			}
+			.tick {
+				position: absolute;
+				width: 4px;
+				height: 30px;
+				border-radius: 2px;
+			}
+			.dot {
+				position: absolute;
+				width: 22px;
+				height: 22px;
+				margin-left: -11px;
+				border-radius: 50%;
+				border: 3px solid var(--blue);
+				background: var(--bg);
+			}
+			#axis {
+				position: absolute;
+				left: 0;
+				width: 1700px;
+				font: 400 18px/1 var(--sans);
+				color: var(--muted);
+			}
+			#axis span {
+				position: absolute;
+				transform: translateX(-50%);
+			}
+			#playhead {
+				position: absolute;
+				top: -10px;
+				width: 2px;
+				height: 470px;
+				background: #e8eaed;
+			}
+			#playhead b {
+				position: absolute;
+				top: -30px;
+				left: 8px;
+				font: 600 20px/1 var(--sans);
+			}
+			#key {
+				position: absolute;
+				left: 320px;
+				top: 512px;
+				display: flex;
+				gap: 26px;
+				font: 400 19px/1 var(--sans);
+				color: var(--muted);
+			}
+			#key i {
+				display: inline-block;
+				width: 18px;
+				height: 14px;
+				margin-right: 8px;
+				border-radius: 3px;
+				vertical-align: -1px;
+			}
+			.verdict {
+				position: absolute;
+				top: 570px;
+				width: 780px;
+				padding: 18px 22px;
+				border: 1px solid var(--line);
+				border-radius: 12px;
+				background: var(--panel);
+			}
+			.verdict code {
+				font-size: 19px;
+				color: #c9ced5;
+			}
+			.verdict p {
+				margin-top: 10px;
+				font: 500 22px/1.4 var(--sans);
+			}
+			.verdict .f {
+				color: #ff8f88;
+			}
+			.verdict .p {
+				color: #5fd26d;
+			}
+
+			#gh {
+				background: #d9dde3;
+			}
+			#browser {
+				position: absolute;
+				left: 40px;
+				top: 22px;
+				width: 1840px;
+				height: 896px;
+				border-radius: 12px;
+				overflow: hidden;
+				background: #fff;
+				box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+				color: #1f2328;
+			}
+			#browser .top {
+				height: 50px;
+				display: flex;
+				align-items: center;
+				gap: 14px;
+				padding: 0 18px;
+				background: #eef0f3;
+				border-bottom: 1px solid #d1d9e0;
+				font: 400 19px/1 var(--sans);
+			}
+			#browser .top i {
+				width: 13px;
+				height: 13px;
+				border-radius: 50%;
+				background: #c4c9d0;
+			}
+			#browser .url {
+				flex: 1;
+				margin-left: 18px;
+				padding: 8px 16px;
+				border-radius: 8px;
+				background: #fff;
+				color: #59636e;
+			}
+			#browser .mock {
+				font-size: 16px;
+				color: #59636e;
+			}
+			#viewport {
+				position: relative;
+				height: 846px;
+				overflow: hidden;
+			}
+			#page {
+				position: absolute;
+				left: 0;
+				top: 0;
+				width: 1840px;
+				font: 400 20px/1.5 var(--sans);
+			}
+			.repo {
+				display: flex;
+				align-items: center;
+				gap: 36px;
+				padding: 20px 60px 0;
+				background: #f6f8fa;
+				border-bottom: 1px solid #d1d9e0;
+				font: 400 20px/1 var(--sans);
+			}
+			.repo .name {
+				font-size: 23px;
+			}
+			.repo .name b {
+				font-weight: 600;
+			}
+			.repo nav {
+				display: flex;
+				gap: 30px;
+				margin-left: 40px;
+				color: #59636e;
+			}
+			.repo nav span {
+				padding: 14px 0 16px;
+			}
+			.repo nav .on {
+				color: #1f2328;
+				font-weight: 600;
+				border-bottom: 3px solid #fd8c73;
+			}
+			.prhead {
+				padding: 34px 60px 0;
+			}
+			.prhead h2 {
+				font: 400 40px/1.2 var(--sans);
+			}
+			.prhead h2 span {
+				color: #59636e;
+			}
+			.prhead .meta {
+				display: flex;
+				align-items: center;
+				gap: 14px;
+				margin-top: 16px;
+				color: #59636e;
+			}
+			.state {
+				padding: 7px 16px;
+				border-radius: 999px;
+				background: #1f883d;
+				color: #fff;
+				font-weight: 600;
+			}
+			.meta code,
+			.ghbody code {
+				padding: 2px 7px;
+				border-radius: 6px;
+				background: #eff1f3;
+				font-size: 0.86em;
+				color: #1f2328;
+			}
+			.prtabs {
+				display: flex;
+				gap: 6px;
+				margin-top: 26px;
+				padding: 0 60px;
+				border-bottom: 1px solid #d1d9e0;
+			}
+			.prtabs span {
+				padding: 12px 20px;
+				color: #59636e;
+			}
+			.prtabs span.on {
+				color: #1f2328;
+				font-weight: 600;
+				border: 1px solid #d1d9e0;
+				border-bottom-color: #fff;
+				border-radius: 8px 8px 0 0;
+				margin-bottom: -1px;
+				background: #fff;
+			}
+			.prtabs em {
+				font-style: normal;
+				margin-left: 8px;
+				padding: 1px 9px;
+				border-radius: 999px;
+				background: #e6e9ed;
+				font-size: 0.85em;
+			}
+			.layout {
+				position: relative;
+				display: flex;
+				gap: 50px;
+				padding: 30px 60px 400px;
+			}
+			.thread {
+				width: 1290px;
+			}
+			.side {
+				width: 380px;
+				color: #59636e;
+				font-size: 18px;
+			}
+			.side h4 {
+				padding-bottom: 8px;
+				font: 600 18px/1 var(--sans);
+				color: #1f2328;
+			}
+			.side div {
+				padding: 16px 0;
+				border-bottom: 1px solid #d1d9e0;
+			}
+			.box {
+				display: flex;
+				gap: 18px;
+				margin-bottom: 26px;
+			}
+			.avatar {
+				flex: none;
+				width: 52px;
+				height: 52px;
+				border-radius: 50%;
+				font: 600 24px/52px var(--sans);
+				text-align: center;
+				color: #fff;
+			}
+			img.avatar {
+				border: 1px solid #d1d9e0;
+			}
+			.frame {
+				flex: 1;
+				border: 1px solid #d1d9e0;
+				border-radius: 8px;
+				overflow: hidden;
+			}
+			.frame header {
+				padding: 12px 18px;
+				background: #f6f8fa;
+				border-bottom: 1px solid #d1d9e0;
+				color: #59636e;
+			}
+			.frame header b {
+				color: #1f2328;
+			}
+			.bot {
+				margin-left: 6px;
+				padding: 1px 7px;
+				border: 1px solid #d1d9e0;
+				border-radius: 999px;
+				font-size: 0.75em;
+			}
+			.ghbody {
+				padding: 18px 22px;
+			}
+			.ghbody p {
+				margin-bottom: 12px;
+			}
+			.ghbody h3 {
+				margin-bottom: 12px;
+				font: 600 26px/1.3 var(--sans);
+			}
+			.ghbody table {
+				width: 100%;
+				margin: 6px 0 14px;
+				border-collapse: collapse;
+				font-size: 18px;
+			}
+			.ghbody th,
+			.ghbody td {
+				padding: 8px 12px;
+				border: 1px solid #d1d9e0;
+				text-align: left;
+				vertical-align: top;
+			}
+			.ghbody th {
+				background: #f6f8fa;
+			}
+			.ghbody pre {
+				margin: 8px 0 14px;
+				padding: 14px 16px;
+				border-radius: 8px;
+				background: #f6f8fa;
+				font: 400 17px/1.5 var(--mono);
+			}
+			.ghbody .fold {
+				color: #59636e;
+			}
+			.event {
+				display: flex;
+				align-items: center;
+				gap: 14px;
+				margin: 0 0 26px 18px;
+				color: #59636e;
+			}
+			.event i {
+				width: 34px;
+				height: 34px;
+				border-radius: 50%;
+				background: #eff1f3;
+				border: 1px solid #d1d9e0;
+			}
+			.event b {
+				color: #1f2328;
+			}
+			.merge {
+				margin-left: 70px;
+				border: 1px solid #d1d9e0;
+				border-radius: 8px;
+				overflow: hidden;
+			}
+			.merge .row {
+				position: relative;
+				display: flex;
+				align-items: center;
+				gap: 16px;
+				padding: 16px 20px;
+				border-bottom: 1px solid #d1d9e0;
+			}
+			.merge .row:last-child {
+				border-bottom: 0;
+			}
+			.merge .stack {
+				position: relative;
+				height: 62px;
+			}
+			.merge .stack .row {
+				position: absolute;
+				inset: 0;
+				border-bottom: 0;
+			}
+			.status {
+				width: 26px;
+				height: 26px;
+				border-radius: 50%;
+				flex: none;
+				font: 700 16px/26px var(--sans);
+				text-align: center;
+				color: #fff;
+			}
+			.spin {
+				border: 3px solid #f1d38a;
+				border-top-color: #bf8700;
+				background: none;
+			}
+			.ok {
+				background: #1f883d;
+			}
+			.merge .right {
+				margin-left: auto;
+				color: #59636e;
+			}
+			.mergebtn {
+				padding: 10px 20px;
+				border-radius: 8px;
+				background: #1f883d;
+				color: #fff;
+				font-weight: 600;
+			}
+			.input {
+				margin-top: 26px;
+				margin-left: 70px;
+				border: 1px solid #d1d9e0;
+				border-radius: 8px;
+				overflow: hidden;
+			}
+			.input .area {
+				height: 120px;
+				padding: 16px 18px;
+				font: 400 21px/1.4 var(--mono);
+			}
+			.input .area span {
+				color: #6e7781;
+				font-family: var(--sans);
+			}
+			.input footer {
+				display: flex;
+				justify-content: flex-end;
+				padding: 12px 16px;
+				background: #f6f8fa;
+				border-top: 1px solid #d1d9e0;
+			}
+			.btn {
+				padding: 9px 20px;
+				border-radius: 8px;
+				border: 1px solid #d1d9e0;
+				background: #f6f8fa;
+				font-weight: 600;
+			}
+			.btn.green {
+				background: #1f883d;
+				border-color: #1f883d;
+				color: #fff;
+			}
+			#files {
+				display: none;
+				padding: 30px 60px 400px;
+			}
+			.file {
+				border: 1px solid #d1d9e0;
+				border-radius: 8px;
+				overflow: hidden;
+			}
+			.file > header {
+				padding: 12px 18px;
+				background: #f6f8fa;
+				border-bottom: 1px solid #d1d9e0;
+				font: 600 19px/1.3 var(--mono);
+			}
+			.file > header span {
+				margin-left: 14px;
+				font-family: var(--sans);
+				font-weight: 500;
+			}
+			.file > header .a {
+				color: #1a7f37;
+			}
+			.file > header .d {
+				color: #d1242f;
+			}
+			.dl {
+				display: flex;
+				font: 400 18px/30px var(--mono);
+				white-space: pre;
+			}
+			.dl span {
+				width: 70px;
+				flex: none;
+				padding-right: 12px;
+				text-align: right;
+				color: #8c959f;
+			}
+			.dl code {
+				padding-left: 14px;
+			}
+			.dl.hunk {
+				background: #ddf4ff;
+				color: #59636e;
+			}
+			.dl.del {
+				background: #ffebe9;
+			}
+			.dl.add {
+				background: #dafbe1;
+			}
+			.inline {
+				padding: 18px 28px;
+				background: #f6f8fa;
+				border-top: 1px solid #d1d9e0;
+				border-bottom: 1px solid #d1d9e0;
+			}
+			.inline .frame {
+				background: #fff;
+			}
+			.suggest {
+				margin-top: 6px;
+				border: 1px solid #d1d9e0;
+				border-radius: 8px;
+				overflow: hidden;
+			}
+			.suggest header {
+				display: flex;
+				align-items: center;
+				padding: 10px 16px;
+				background: #f6f8fa;
+				border-bottom: 1px solid #d1d9e0;
+				font-weight: 600;
+			}
+			.suggest header .btn {
+				margin-left: auto;
+				font-size: 17px;
+			}
+			.suggest .dl {
+				background: #dafbe1;
+			}
+			#cursor {
+				position: absolute;
+				left: 0;
+				top: 0;
+				z-index: 10;
+				width: 30px;
+				height: 40px;
+				pointer-events: none;
+			}
+
+			#results h1 {
+				position: absolute;
+				left: 120px;
+				top: 80px;
+				font-size: 48px;
+			}
+			#results > .small {
+				position: absolute;
+				left: 120px;
+				top: 150px;
+			}
+			#stack {
+				position: absolute;
+				left: 120px;
+				top: 240px;
+				width: 1680px;
+				height: 64px;
+				display: flex;
+				gap: 2px;
+			}
+			#stack div {
+				height: 64px;
+				border-radius: 4px;
+				transform-origin: 0 50%;
+			}
+			#stack-labels {
+				position: absolute;
+				left: 120px;
+				top: 320px;
+				width: 1680px;
+				font: 500 24px/1.3 var(--sans);
+			}
+			#stack-labels span {
+				position: absolute;
+			}
+			#stack-labels small {
+				display: block;
+				font: 400 20px/1.3 var(--sans);
+				color: var(--muted);
+			}
+			#stops {
+				position: absolute;
+				left: 120px;
+				top: 470px;
+			}
+			#stops h3 {
+				margin-bottom: 18px;
+				font: 600 26px/1 var(--sans);
+				color: #c9ced5;
+			}
+			.stop {
+				display: flex;
+				align-items: center;
+				height: 50px;
+				font: 400 22px/1 var(--sans);
+			}
+			.stop span {
+				width: 470px;
+				color: #c9ced5;
+			}
+			.stop i {
+				height: 28px;
+				border-radius: 0 4px 4px 0;
+				background: #6e7681;
+				transform-origin: 0 50%;
+			}
+			.stop b {
+				margin-left: 14px;
+				font-weight: 600;
+			}
+			#cost {
+				position: absolute;
+				right: 120px;
+				top: 470px;
+				width: 520px;
+				padding: 30px 34px;
+				border: 1px solid var(--line);
+				border-radius: 14px;
+				background: var(--panel);
+			}
+			#cost .big {
+				font: 700 88px/1 var(--sans);
+				letter-spacing: -0.03em;
+			}
+			#cost p {
+				margin-top: 14px;
+				font: 500 26px/1.35 var(--sans);
+			}
+			#cost .small {
+				margin-top: 10px;
+				font-size: 19px;
+			}
+
+			#end img {
+				width: 104px;
+				border-radius: 24px;
+			}
+			#end .name {
+				margin-top: 18px;
+				font: 700 64px/1 var(--sans);
+			}
+			#end .try {
+				margin-top: 40px;
+				font: 500 28px/1 var(--sans);
+				color: var(--muted);
+			}
+			#end pre {
+				margin-top: 18px;
+				padding: 22px 34px;
+				border: 1px solid var(--line);
+				border-radius: 12px;
+				background: var(--panel);
+				font: 400 28px/1.6 var(--mono);
+				text-align: left;
+			}
+			#end .links {
+				margin-top: 34px;
+				font: 500 26px/1.6 var(--sans);
+			}
+			#end .links span {
+				color: var(--muted);
+			}
+			#verify h1,
+			#compare h1 {
+				position: absolute;
+				left: 120px;
+				top: 70px;
+				font-size: 48px;
+			}
+			#verify .column {
+				position: absolute;
+				top: 170px;
+				width: 810px;
+				height: 740px;
+				padding: 30px 34px;
+				border: 1px solid var(--line);
+				border-radius: 14px;
+				background: var(--panel);
+			}
+			#testing {
+				left: 120px;
+			}
+			#proving {
+				left: 990px;
+				border-color: #2e7d3e !important;
+			}
+			#verify h2 {
+				font: 650 38px/1.1 var(--sans);
+			}
+			#verify .column > .small {
+				margin: 8px 0 22px;
+			}
+			#suite {
+				display: grid;
+				gap: 4px;
+			}
+			#suite div {
+				font: 400 17px/1.5 var(--mono);
+				color: #c9ced5;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+			#suite div b {
+				margin-right: 8px;
+				color: #5fd26d;
+			}
+			#suite div.hit {
+				color: #fff;
+				background: rgba(227, 179, 65, 0.16);
+				border-radius: 4px;
+			}
+			.verdict-line {
+				position: absolute;
+				left: 34px;
+				right: 34px;
+				bottom: 30px;
+				padding-top: 20px;
+				border-top: 1px solid var(--line);
+				font: 500 26px/1.4 var(--sans);
+			}
+			#new-test {
+				display: block;
+				margin-bottom: 22px;
+				font-size: 19px;
+				color: #ffd27a;
+			}
+			#compare table {
+				position: absolute;
+				left: 120px;
+				top: 170px;
+				width: 1680px;
+				border-collapse: collapse;
+				font: 400 22px/1.35 var(--sans);
+			}
+			#compare th,
+			#compare td {
+				padding: 18px 20px;
+				border-bottom: 1px solid var(--line);
+				text-align: left;
+				vertical-align: top;
+			}
+			#compare th {
+				font-weight: 600;
+				color: var(--muted);
+			}
+			#compare th.me {
+				color: #fff;
+			}
+			#compare td:first-child {
+				width: 330px;
+				font-weight: 600;
+				color: #c9ced5;
+			}
+			#compare td.me {
+				background: rgba(10, 172, 35, 0.1);
+				color: #fff;
+				font-weight: 500;
+			}
+			#compare td i {
+				font-style: normal;
+				margin-right: 8px;
+				font-weight: 700;
+			}
+			#compare i.y {
+				color: #5fd26d;
+			}
+			#compare i.n {
+				color: #ff8f88;
+			}
+			#compare i.u {
+				color: var(--muted);
+			}
+			#compare .row-mark {
+				position: absolute;
+				left: 110px;
+				width: 1700px;
+				border: 2px solid #e3b341;
+				border-radius: 8px;
+				opacity: 0;
+			}
+			#table-source {
+				position: absolute;
+				left: 120px;
+				top: 860px;
+			}
+		</style>
+	</head>
+	<body>
+		<div id="root" data-composition-id="main" data-width="1920" data-height="1080" data-start="0">
+			<audio
+				id="music"
+				class="clip"
+				data-start="0"
+				data-duration="212"
+				data-volume="0.7"
+				src="assets/audio/soundtrack.m4a"
+			></audio>
+
+			<div id="intro" class="clip scene center" data-start="0" data-duration="4.7">
+				<img src="assets/brand/eyeful-rounded.png" alt="" />
+				<div class="name">eyeful</div>
+				<div class="line">AI code review that tries to prove each bug with a test.</div>
+			</div>
+
+			<div id="problem" class="clip scene" data-start="4.5" data-duration="10.7">
+				<h1>One AI review, sixteen comments. Which ones are right?</h1>
+				<div id="comments"></div>
+				<div class="legend">
+					16 comments per pull request, <em>about 2</em> of them about a real bug.
+				</div>
+				<div class="small">
+					Measured on Code Review Bench (10 projects): eyeful's own reviewers with nothing checked,
+					16.0 findings per review, precision 0.14. From the eyeful-eval results.
+				</div>
+			</div>
+
+			<div id="how" class="clip scene" data-start="15" data-duration="18.2">
+				<h1>What eyeful does with your change</h1>
+				<div class="step" style="left: 120px">
+					<div class="n">1</div>
+					<h2>Your change</h2>
+					<div class="card" id="card-change"></div>
+				</div>
+				<div class="arrow" style="left: 520px"></div>
+				<div class="step" style="left: 580px">
+					<div class="n">2</div>
+					<h2>Reviewers read it</h2>
+					<div class="chips">
+						<span>correctness</span><span>skeptic</span><span>security</span><span>tests</span
+						><span class="dim">+ 3 more</span>
+					</div>
+					<div class="small" style="margin-top: 18px">
+						Agents of the tool you already use: Claude Code, Codex or pi. They can read, not run.
+					</div>
+				</div>
+				<div class="arrow" style="left: 980px"></div>
+				<div class="step" style="left: 1040px">
+					<div class="n">3</div>
+					<h2>A suspected bug becomes a test</h2>
+					<div class="card" id="card-test" style="font-size: 17px"></div>
+				</div>
+				<div class="arrow" style="left: 1440px"></div>
+				<div class="step" style="left: 1500px; width: 330px">
+					<div class="n">4</div>
+					<h2>eyeful runs it</h2>
+					<div class="checks">
+						<div>
+							<b class="x">✕</b><span>On your change<small>fails, 5 runs of 5</small></span>
+						</div>
+						<div>
+							<b class="v">✓</b><span>On the code before<small>passes</small></span>
+						</div>
+						<div>
+							<b class="v">✓</b><span>With the suggested fix<small>passes</small></span>
+						</div>
+					</div>
+				</div>
+				<div id="outcome">
+					<div><b style="color: #5fd26d">Proved</b>reported with its test and fix</div>
+					<div><b style="color: var(--muted)">Not proved</b>still listed, marked as unproven</div>
+				</div>
+			</div>
+
+			<div id="local" class="clip scene center card-scene" data-start="33" data-duration="3.2">
+				<div class="tag">Scenario 1</div>
+				<h1>You are about to push a branch.</h1>
+				<div class="line">Review it on your own machine, before anyone else sees it.</div>
+			</div>
+
+			<div id="term">
+				<div id="rig">
+					<div class="chrome"><i></i><i></i><i></i><span id="tab">pytest — bash</span></div>
+					<div class="screen">
+						<video
+							id="v-change"
+							class="clip"
+							data-start="36"
+							data-duration="7.75"
+							data-media-start="0"
+							src="footage/change.mp4"
+							muted
+							playsinline
+						></video>
+						<video
+							id="v-review"
+							class="clip"
+							data-start="43.8"
+							data-duration="25.03"
+							data-media-start="0"
+							src="footage/review.mp4"
+							muted
+							playsinline
+						></video>
+						<video
+							id="v-workflow"
+							class="clip"
+							data-start="100"
+							data-duration="14.57"
+							data-media-start="0"
+							src="footage/workflow.mp4"
+							muted
+							playsinline
+						></video>
+						<video
+							id="v-agent"
+							class="clip"
+							data-start="159.7"
+							data-duration="15.47"
+							data-media-start="0"
+							src="footage/agent.mp4"
+							muted
+							playsinline
+						></video>
+						<div id="mark"></div>
+					</div>
+				</div>
+				<div id="replay">Replay of a saved benchmark run · no model is called</div>
+			</div>
+
+			<div id="timeline" class="clip scene" data-start="69" data-duration="14.2">
+				<h1>Inside that review: 3 min 25 s</h1>
+				<div class="small">Every bar is taken from the saved run's log.</div>
+				<div id="gantt">
+					<div id="key">
+						<span><i style="background: var(--blue)"></i>agent at work</span>
+						<span><i style="background: var(--bad)"></i>test failed</span>
+						<span><i style="background: var(--good)"></i>test passed</span>
+					</div>
+					<div id="axis"></div>
+					<div id="playhead"><b>0 s</b></div>
+				</div>
+			</div>
+
+			<div id="verify" class="clip scene" data-start="83" data-duration="14.2">
+				<h1>Testing is not verification</h1>
+				<div class="column" id="testing">
+					<h2>Testing</h2>
+					<div class="small">Run the tests the project already has</div>
+					<div id="suite"></div>
+					<div class="verdict-line" id="suite-verdict"></div>
+				</div>
+				<div class="column" id="proving">
+					<h2>Verification</h2>
+					<div class="small">Start from the bug, and prove it</div>
+					<code id="new-test"></code>
+					<div class="checks">
+						<div>
+							<b class="x">✕</b><span>Fails on the change<small>5 runs of 5</small></span>
+						</div>
+						<div>
+							<b class="v">✓</b
+							><span>Passes on the code before<small>so the change caused it</small></span>
+						</div>
+						<div>
+							<b class="v">✓</b
+							><span>Passes with the suggested fix<small>so the fix works</small></span>
+						</div>
+						<div><b class="v">✓</b><span>The existing tests still pass with the fix</span></div>
+					</div>
+				</div>
+			</div>
+
+			<div id="maintainer" class="clip scene center card-scene" data-start="97" data-duration="3.2">
+				<div class="tag">Scenario 2</div>
+				<h1>You maintain an open-source project.</h1>
+				<div class="line">Strangers send you pull requests. eyeful reviews each one on GitHub.</div>
+			</div>
+
+			<div id="gh" class="clip scene" data-start="114.7" data-duration="42.2">
+				<div id="browser">
+					<div class="top">
+						<i></i><i></i><i></i>
+						<div class="url">github.com/demo/pytest/pull/12</div>
+						<div class="mock">Mock-up · the review text is eyeful's output for this run</div>
+					</div>
+					<div id="viewport">
+						<div id="page">
+							<div class="repo">
+								<div class="name">demo / <b>pytest</b></div>
+								<nav>
+									<span>Code</span><span>Issues</span><span class="on">Pull requests</span
+									><span>Actions</span><span>Settings</span>
+								</nav>
+							</div>
+							<div class="prhead">
+								<h2>Rework src/_pytest/logging.py <span>#12</span></h2>
+								<div class="meta">
+									<span class="state">Open</span>
+									<span
+										><b>contributor</b> wants to merge 1 commit into <code>main</code> from
+										<code>contributor:caplog-reset</code></span
+									>
+								</div>
+							</div>
+							<div class="prtabs">
+								<span class="on" id="tab-conv">Conversation</span><span>Commits<em>1</em></span
+								><span>Checks<em>1</em></span
+								><span id="tab-files">Files changed<em>1</em></span>
+							</div>
+							<div class="layout" id="conv">
+								<div class="thread">
+									<div class="box">
+										<div class="avatar" style="background: #bc4c00">C</div>
+										<div class="frame">
+											<header><b>contributor</b> opened this pull request</header>
+											<div class="ghbody">
+												<p>
+													<code>LogCaptureHandler.clear()</code> did the same as
+													<code>reset()</code>, so I removed it and made
+													<code>caplog.clear()</code> call <code>reset()</code>.
+												</p>
+											</div>
+										</div>
+									</div>
+									<div class="event">
+										<i></i
+										><span><b>contributor</b> added 1 commit: Rework src/_pytest/logging.py</span>
+									</div>
+									<div class="box" id="review">
+										<img class="avatar" src="assets/brand/eyeful-rounded.png" alt="" />
+										<div class="frame">
+											<header>
+												<b>eyeful</b><span class="bot">bot</span> reviewed · commented on 2 lines
+											</header>
+											<div class="ghbody" id="summary"></div>
+										</div>
+									</div>
+									<div class="box" id="ask">
+										<div class="avatar" style="background: #0969da">M</div>
+										<div class="frame">
+											<header><b>you</b> commented</header>
+											<div class="ghbody">
+												<p><code>/eyeful</code></p>
+											</div>
+										</div>
+									</div>
+									<div class="merge" id="merge">
+										<div class="stack">
+											<div class="row" id="pending">
+												<div class="status spin"></div>
+												<span><b>eyeful / review</b> · In progress</span>
+												<span class="right">pull_request_target</span>
+											</div>
+											<div class="row" id="posted" style="opacity: 0">
+												<div class="status ok">✓</div>
+												<span><b>eyeful</b> · Review posted</span>
+												<span class="right">Details</span>
+											</div>
+										</div>
+										<div class="row">
+											<span class="mergebtn">Merge pull request</span>
+											<span style="color: #59636e"
+												>You decide. eyeful never approves or blocks.</span
+											>
+										</div>
+									</div>
+									<div class="input">
+										<div class="area" id="typing"><span>Add a comment</span></div>
+										<footer><span class="btn green" id="send">Comment</span></footer>
+									</div>
+								</div>
+								<div class="side">
+									<div>
+										<h4>Reviewers</h4>
+										No reviews
+									</div>
+									<div>
+										<h4>Labels</h4>
+										None yet
+									</div>
+									<div>
+										<h4>Assignees</h4>
+										No one
+									</div>
+								</div>
+							</div>
+							<div id="files">
+								<div class="file">
+									<header>
+										src/_pytest/logging.py<span class="a" id="adds"></span
+										><span class="d" id="dels"></span>
+									</header>
+									<div id="diff"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<svg id="cursor" viewBox="0 0 30 40">
+					<path
+						d="M2 2 L2 32 L10 24 L16 37 L21 35 L15 22 L26 22 Z"
+						fill="#111"
+						stroke="#fff"
+						stroke-width="2"
+					/>
+				</svg>
+			</div>
+
+			<div id="agent" class="clip scene center card-scene" data-start="156.7" data-duration="3.2">
+				<div class="tag">Scenario 3</div>
+				<h1>Your coding agent wrote the change.</h1>
+				<div class="line">Check its work before you merge it, and hand it proof it can act on.</div>
+			</div>
+
+			<div id="compare" class="clip scene" data-start="175.3" data-duration="17.2">
+				<h1>How eyeful compares</h1>
+				<table id="table"></table>
+				<div class="small" id="table-source">
+					From eyeful's docs (REFERENCES.md, "Compared with similar tools"), as each tool describes
+					itself.
+				</div>
+			</div>
+
+			<div id="results" class="clip scene" data-start="192.3" data-duration="13.2">
+				<h1>Does the proof hold up? 154 suspected bugs, each tested</h1>
+				<div class="small">
+					SWE-bench Verified, 30 tasks, eyeful build 61c1b8b with DeepSeek V4.1 Flash. Our own
+					evaluation (eyeful-eval).
+				</div>
+				<div id="stack">
+					<div id="passed" style="width: 1278px; background: var(--good)"></div>
+					<div id="stopped" style="width: 400px; background: #6e7681"></div>
+				</div>
+				<div id="stack-labels">
+					<span style="left: 0"
+						>117 passed all six checks<small
+							>a test that fails on the change and passes with the fix</small
+						></span
+					>
+					<span style="left: 1280px">37 stopped at a check</span>
+				</div>
+				<div id="stops"><h3>Where the 37 stopped</h3></div>
+				<div id="cost">
+					<div class="big">$0.12</div>
+					<p>average cost of one review, test runs included</p>
+					<div class="small">401k tokens per review on these tasks</div>
+				</div>
+			</div>
+
+			<div id="end" class="clip scene center" data-start="205.3" data-duration="6.7">
+				<img src="assets/brand/eyeful-rounded.png" alt="" />
+				<div class="name">eyeful</div>
+				<div class="try">Try it on your own branch</div>
+				<pre>
+$ eyeful connect claude
+$ eyeful review --base main</pre>
+				<div class="links">
+					github.com/Pleasurecruise/eyeful<br /><span
+						>No release yet: build it from source. Docs at github.yiming1234.cn/eyeful</span
+					>
+				</div>
+			</div>
+
+			<div id="sub"></div>
+		</div>
+
+		<script>
+			const C = window.CUTS;
+			const T = window.TAKES;
+			const R = window.RUN;
+			const tl = gsap.timeline({ paused: true });
+			const ease = 'power2.inOut';
+			const appear = (targets, at, stagger = 0) =>
+				tl.from(targets, { y: 24, opacity: 0, duration: 0.5, stagger, ease: 'power2.out' }, at);
+
+			const escape = (text) =>
+				text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+			const inline = (text) =>
+				escape(text)
+					.replace(/`([^`]+)`/g, '<code>$1</code>')
+					.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+			function markdown(source) {
+				const out = [];
+				const lines = source.split('\n');
+				let index = 0;
+				while (index < lines.length) {
+					const line = lines[index];
+					if (line.startsWith('```')) {
+						const kind = line.slice(3).trim();
+						const body = [];
+						index += 1;
+						while (index < lines.length && !lines[index].startsWith('```'))
+							body.push(lines[index++]);
+						index += 1;
+						out.push(
+							kind === 'suggestion'
+								? `<div class="suggest"><header>Suggested change<span class="btn">Commit suggestion</span></header>${body.map((code) => `<div class="dl"><span>+</span><code>${escape(code) || ' '}</code></div>`).join('')}</div>`
+								: `<pre>${escape(body.join('\n'))}</pre>`
+						);
+						continue;
+					}
+					if (line.startsWith('|')) {
+						const rows = [];
+						while (index < lines.length && lines[index].startsWith('|')) rows.push(lines[index++]);
+						const cells = (row, tag) =>
+							row
+								.split('|')
+								.slice(1, -1)
+								.map((cell) => `<${tag}>${inline(cell.trim())}</${tag}>`)
+								.join('');
+						out.push(
+							`<table><tr>${cells(rows[0], 'th')}</tr>${rows
+								.slice(2)
+								.map((row) => `<tr>${cells(row, 'td')}</tr>`)
+								.join('')}</table>`
+						);
+						continue;
+					}
+					if (line.startsWith('### ')) out.push(`<h3>${inline(line.slice(4))}</h3>`);
+					else if (line.startsWith('#### '))
+						out.push(`<p class="fold">▸ ${inline(line.slice(5))}</p>`);
+					else if (line.trim()) out.push(`<p>${inline(line)}</p>`);
+					index += 1;
+				}
+				return out.join('');
+			}
+
+			const sub = document.getElementById('sub');
+			const s = T.spots;
+			const L = C.review;
+			const G = C.github;
+			const S = C.session;
+			[
+				[
+					C.problem + 0.3,
+					C.problem + 4.5,
+					'Ask AI agents to review a pull request and you get a long list of comments.'
+				],
+				[C.problem + 4.5, C.problem + 8, 'In our tests, only about 1 in 7 pointed at a real bug.'],
+				[C.problem + 8, C.how, 'eyeful tries to prove each bug by running a test.'],
+				[C.how + 0.3, C.how + 4, 'It starts from your change: a branch, or a pull request.'],
+				[C.how + 4, C.how + 8, 'Several reviewers read it, each looking for one kind of problem.'],
+				[
+					C.how + 8,
+					C.how + 12,
+					'For each suspected bug, an agent writes a test that should fail because of it.'
+				],
+				[
+					C.how + 12,
+					C.how + 15.2,
+					'eyeful runs that test on your change, on the code before it, and with the fix.'
+				],
+				[
+					C.how + 15.2,
+					C.local,
+					'A bug it proves comes with that test. The rest are marked as unproven.'
+				],
+				[
+					C.change + 0.3,
+					C.change + s.change.removed.t,
+					'A change to pytest, the Python testing tool, from our benchmark.'
+				],
+				[
+					C.change + s.change.removed.t,
+					C.review,
+					'It deletes a `clear()` method that looks like a copy of `reset()`. Harmless?'
+				],
+				[L + 0.3, L + s.review.commands.t, 'Run `eyeful review` against `main`.'],
+				[
+					L + s.review.commands.t,
+					L + s.review.report.t - 0.1,
+					'It finds the test commands and asks before it runs anything.'
+				],
+				[
+					L + s.review.report.t,
+					L + s.review.report.t + 3.2,
+					'The report opens. This replays a saved run; the real one took 3 min 25 s.'
+				],
+				[
+					L + s.review.report.t + 3.2,
+					L + s.review.ran.t - 0.1,
+					'What the change does, then the problems found.'
+				],
+				[
+					L + s.review.ran.t,
+					L + s.review.fix.t - 0.1,
+					'Proved: the test failed on the change every time, and passed on the old code and with the fix.'
+				],
+				[
+					L + s.review.fix.t,
+					L + s.review.saved.t - 0.1,
+					'Here is the test, and the fix that made it pass.'
+				],
+				[
+					L + s.review.saved.t,
+					C.timeline,
+					'The report is also saved as files for your editor and other tools.'
+				],
+				[C.timeline + 0.4, C.timeline + 5, 'Inside that review: 3½ minutes, read from its log.'],
+				[C.timeline + 5, C.timeline + 9, 'Two reviewers read the change at the same time.'],
+				[
+					C.timeline + 9,
+					C.verdicts[0] - 0.4,
+					'Then tests and fixes are written, and eyeful runs them.'
+				],
+				[
+					C.verdicts[0] - 0.4,
+					C.verify,
+					'Both tests failed on the change every time, and passed with the fix.'
+				],
+				[
+					C.verify + 0.4,
+					C.verify + 5,
+					`pytest's own caplog tests ran on this change. All ${R.suite.tests.length} passed, \`test_clear\` included.`
+				],
+				[
+					C.verify + 5,
+					C.verify + 9.4,
+					'That is testing: it checks what someone thought to test. It missed this bug.'
+				],
+				[
+					C.verify + 9.4,
+					C.maintainer,
+					'Verification starts from the bug: a new test must fail on the change and pass with the fix.'
+				],
+				[
+					C.workflow + 0.3,
+					C.workflow + 5,
+					'To review every pull request, add one workflow file to the repository.'
+				],
+				[
+					C.workflow + 5,
+					C.workflow + 10,
+					"It runs in GitHub Actions. The contributor's code runs in a sandbox, away from your keys."
+				],
+				[C.workflow + 10, C.github, 'Add two secrets, the model key and the Jev key, and commit.'],
+				[G + 0.4, G + 4, 'Later, a contributor opens a pull request with that same change.'],
+				[G + 4, G + 7.4, 'The eyeful check starts by itself.'],
+				[
+					G + 7.4,
+					G + 12.5,
+					'When it finishes, it posts one review: two problems, each shown by a test it ran.'
+				],
+				[G + 12.5, G + 16, 'Neither blocks the merge. They are questions for the author.'],
+				[G + 16, G + 20, 'Each one is attached to the line it is about,'],
+				[G + 20, G + 25, 'with the test that failed on this change and passed on the old code,'],
+				[
+					G + 25,
+					G + 30.5,
+					'and a fix that made the test pass. The author applies it in one click.'
+				],
+				[G + 30.5, G + 36, 'New commits get a new review. Comment `/eyeful` to ask for one.'],
+				[G + 36, C.agent, 'eyeful never approves a pull request. You decide what gets merged.'],
+				[S + 0.3, S + s.agent.commit.t + 1.6, 'Your coding agent committed its work on a branch.'],
+				[
+					S + s.agent.commit.t + 1.6,
+					S + s.agent.json.t - 0.6,
+					'Review it with `--yes`, so no one has to answer the prompt.'
+				],
+				[
+					S + s.agent.json.t - 0.6,
+					S + s.agent.json.t + 2.8,
+					'`findings.json` gives the agent each proven bug, its test and a checked fix.'
+				],
+				[
+					S + s.agent.json.t + 2.8,
+					C.compare,
+					'It can fix its own work, and you know which findings are real.'
+				],
+				[
+					C.compare + 0.4,
+					C.compare + 5.6,
+					'Most review tools check a finding by having an agent read the code again.'
+				],
+				[
+					C.compare + 5.6,
+					C.compare + 11.2,
+					'eyeful also runs the test on the code before the change, and tests the fix it suggests.'
+				],
+				[
+					C.compare + 11.2,
+					C.results,
+					'It runs on your machine with the agent you already use, or in a sandbox on each pull request.'
+				],
+				[
+					C.results + 0.4,
+					C.results + 6,
+					'On 30 benchmark tasks, eyeful tested 154 suspected bugs. 117 passed every check.'
+				],
+				[C.results + 6, C.results + 9.6, 'The chart shows where the rest stopped.'],
+				[C.results + 9.6, C.end, 'A review cost about 12 cents with the model we tested.']
+			].forEach(([start, end, text]) => {
+				tl.set(sub, { innerHTML: inline(text), opacity: 0 }, start);
+				tl.to(sub, { opacity: 1, duration: 0.15 }, start);
+				tl.to(sub, { opacity: 0, duration: 0.15 }, end - 0.15);
+				tl.set(sub, { opacity: 0 }, end);
+			});
+
+			appear(['#intro img', '#intro .name', '#intro .line'], 0.15, 0.15);
+
+			const comments = document.getElementById('comments');
+			const real = [3, 12];
+			for (let index = 0; index < 16; index += 1) {
+				const comment = document.createElement('div');
+				comment.className = 'comment';
+				comment.innerHTML = `<i></i><i></i><i></i>${real.includes(index) ? '<b>real bug</b>' : ''}`;
+				comments.append(comment);
+			}
+			const P = C.problem;
+			appear('#problem h1', P + 0.15);
+			tl.from(
+				'.comment',
+				{ scale: 0.8, opacity: 0, duration: 0.3, stagger: 0.07, ease: 'back.out(2)' },
+				P + 0.5
+			);
+			tl.to(
+				[...comments.children].filter((_, index) => !real.includes(index)),
+				{ opacity: 0.35, duration: 0.5 },
+				P + 4.5
+			);
+			tl.to(
+				real.map((index) => comments.children[index]),
+				{ borderColor: '#0aac23', duration: 0.5 },
+				P + 4.5
+			);
+			tl.to('.comment b', { opacity: 1, duration: 0.5 }, P + 4.5);
+			appear(['#problem .legend', '#problem .small'], P + 4.8, 0.25);
+
+			const card = (id, lines) =>
+				(document.getElementById(id).innerHTML = lines
+					.map(([kind, text]) => `<div class="${kind}">${escape(text)}</div>`)
+					.join(''));
+			card('card-change', [
+				['del', '-    def clear(self):'],
+				['del', '-        self.records.clear()'],
+				['', '  ...'],
+				['add', '+   self.handler.reset()']
+			]);
+			card('card-test', [
+				['', 'def test_handler_clear(caplog):'],
+				['', '  clear = getattr(caplog.handler,'],
+				['', '                  "clear", None)'],
+				['', '  assert clear is not None']
+			]);
+			const H = C.how;
+			appear('#how h1', H + 0.15);
+			const arrows = document.querySelectorAll('#how .arrow');
+			document.querySelectorAll('#how .step').forEach((step, index) => {
+				const at = H + [0.4, 4, 8, 12][index];
+				appear(step, at);
+				if (index)
+					tl.from(
+						arrows[index - 1],
+						{ scaleX: 0, transformOrigin: '0 50%', duration: 0.3 },
+						at - 0.25
+					);
+			});
+			tl.from('#how .checks div', { x: -20, opacity: 0, duration: 0.35, stagger: 0.9 }, H + 12.6);
+			appear('#outcome div', H + 15.2, 0.4);
+
+			for (const name of ['local', 'maintainer', 'agent'])
+				appear([`#${name} .tag`, `#${name} h1`, `#${name} .line`], C[name] + 0.1, 0.1);
+
+			const rig = document.getElementById('rig');
+			const mark = document.getElementById('mark');
+			const BASE = 0.97;
+			const view = (zoom, fy) => ({
+				scale: zoom,
+				x: (1920 - 1440 * zoom) / 2,
+				y: Math.min(24, Math.max(950 - 932 * zoom, 470 - (32 + fy) * zoom))
+			});
+			const home = (at, duration = 0.7) => tl.to(rig, { ...view(BASE, 0), duration, ease }, at);
+			const focus = (at, spot, rows, zoom = 1.2) =>
+				tl.to(rig, { ...view(zoom, spot.top + (rows * T.cell) / 2), duration: 0.8, ease }, at);
+			const highlight = (at, spot, rows, hold) => {
+				tl.set(mark, { top: spot.top - 3, height: rows * T.cell + 6 }, at);
+				tl.to(mark, { opacity: 1, duration: 0.25 }, at);
+				tl.to(mark, { opacity: 0, duration: 0.25 }, at + hold);
+				tl.set(mark, { opacity: 0 }, at + hold + 0.27);
+			};
+			gsap.set(rig, view(BASE, 0));
+			for (const [at, shown] of [
+				[C.change, 1],
+				[C.timeline + 0.4, 0],
+				[C.workflow, 1],
+				[C.github + 0.4, 0],
+				[C.session, 1],
+				[C.compare + 0.4, 0]
+			])
+				tl.set('#term', { autoAlpha: shown }, at);
+			tl.from(rig, { y: 120, opacity: 0, duration: 0.7, ease: 'power3.out' }, C.change);
+
+			const A = C.change;
+			focus(A + s.change.removed.t - 0.2, s.change.removed, 6);
+			highlight(A + s.change.removed.t + 0.4, s.change.removed, 4, 1.8);
+			highlight(A + s.change.removed.t + 2.4, { top: s.change.added.top - T.cell }, 2, 1.4);
+			home(C.review - 0.3, 0.5);
+
+			focus(L + s.review.commands.t - 0.2, s.review.commands, 4, 1.25);
+			highlight(L + s.review.commands.t + 0.3, s.review.commands, 3, 1.5);
+			highlight(L + s.review.commands.t + 1.9, s.review.confirm, 1, 0.9);
+			home(L + s.review.report.t - 0.5, 0.5);
+			tl.to('#replay', { opacity: 1, duration: 0.3 }, L + s.review.report.t);
+			tl.to('#replay', { opacity: 0, duration: 0.3 }, L + s.review.report.t + 4);
+			focus(L + s.review.report.t + 3, s.review.table, 6, 1.18);
+			highlight(L + s.review.report.t + 3.4, { top: s.review.table.top + 2 * T.cell }, 4, 2.2);
+			focus(L + s.review.ran.t + 0.1, s.review.ran, 4, 1.18);
+			highlight(L + s.review.ran.t + 0.4, s.review.ran, 3, 4.8);
+			focus(L + s.review.fix.t + 0.1, s.review.fix, 10, 1.12);
+			highlight(L + s.review.fix.t + 0.4, s.review.fix, 1, 1.5);
+			home(L + s.review.saved.t - 0.5, 0.5);
+			focus(L + s.review.saved.t + 0.2, s.review.saved, 2, 1.12);
+			highlight(L + s.review.saved.t + 0.5, s.review.saved, 2, 1.8);
+
+			const W = C.workflow;
+			tl.set(rig, view(BASE, 0), W);
+			focus(W + s.workflow.on.t - 0.2, s.workflow.on, 12, 1.12);
+			highlight(W + s.workflow.uses.t + 0.7, s.workflow.uses, 2, 2.4);
+			focus(W + s.workflow.commit.t - 0.2, s.workflow.commit, 2, 1.12);
+			highlight(W + s.workflow.commit.t + 0.3, s.workflow.commit, 1, 1.6);
+
+			tl.set(rig, view(BASE, 0), S);
+			highlight(S + s.agent.commit.t + 0.2, s.agent.commit, 1, 1.4);
+			highlight(S + s.agent.saved.t + 0.2, s.agent.saved, 2, 1.6);
+			focus(S + s.agent.json.t - 0.1, s.agent.json, 12, 1.2);
+			highlight(S + s.agent.json.t + 0.4, s.agent.json, 12, 4.4);
+
+			const gantt = document.getElementById('gantt');
+			const px = (seconds) => 320 + (seconds / 210) * 1360;
+			const [sweepStart, sweepEnd] = C.sweep;
+			const when = (seconds) => sweepStart + (seconds / R.done) * (sweepEnd - sweepStart);
+			const lanes = [
+				['planner', 'Plan the review'],
+				['expert correctness', 'Reviewer: correctness'],
+				['expert skeptic', 'Reviewer: skeptic'],
+				['jev', 'Merge duplicate findings'],
+				['repro 0', 'Write test 1'],
+				['repro 1', 'Write test 2'],
+				['fix 0', 'Write fix 1'],
+				['fix 1', 'Write fix 2'],
+				['commands', 'Commands eyeful ran']
+			];
+			const laneTop = (index) => 10 + index * 50;
+			lanes.forEach(([, name], index) => {
+				const lane = document.createElement('div');
+				lane.className = 'lane';
+				lane.style.top = `${laneTop(index)}px`;
+				lane.innerHTML = `<span>${name}</span>`;
+				gantt.append(lane);
+			});
+			const axis = document.getElementById('axis');
+			axis.style.top = `${laneTop(lanes.length) + 6}px`;
+			axis.innerHTML = [0, 60, 120, 180]
+				.map((seconds) => `<span style="left:${px(seconds)}px">${seconds / 60} min</span>`)
+				.join('');
+			const counters = {};
+			R.agents.forEach((agent) => {
+				const key =
+					agent.role === 'repro' || agent.role === 'fix'
+						? `${agent.role} ${(counters[agent.role] = (counters[agent.role] ?? -1) + 1)}`
+						: agent.role;
+				const bar = document.createElement('div');
+				bar.className = 'bar';
+				bar.style.cssText = `left:${px(agent.start)}px;top:${laneTop(lanes.findIndex(([id]) => id === key)) + 6}px;width:${px(agent.end) - px(agent.start)}px`;
+				bar.textContent = `${Math.round(agent.end - agent.start)} s`;
+				gantt.append(bar);
+				tl.to(
+					bar,
+					{ scaleX: 1, duration: when(agent.end) - when(agent.start), ease: 'none' },
+					when(agent.start)
+				);
+			});
+			const dot = document.createElement('div');
+			dot.className = 'dot';
+			dot.style.cssText = `left:${px(R.jev)}px;top:${laneTop(3) + 11}px`;
+			gantt.append(dot);
+			tl.from(dot, { opacity: 0, scale: 0, duration: 0.3, ease: 'back.out(2)' }, when(R.jev));
+			R.commands.forEach((command, index) => {
+				const tick = document.createElement('div');
+				tick.className = 'tick';
+				tick.style.cssText = `left:${px(command.t) + (index % 2) * 3}px;top:${laneTop(8) + 7}px;background:${command.ok ? 'var(--good)' : 'var(--bad)'}`;
+				gantt.append(tick);
+				tl.from(tick, { opacity: 0, scaleY: 0, duration: 0.2 }, when(command.t));
+			});
+			const playhead = document.getElementById('playhead');
+			const clock = playhead.querySelector('b');
+			const counter = { value: 0 };
+			gsap.set(playhead, { x: px(0) });
+			appear(['#timeline h1', '#timeline .small'], C.timeline + 0.15, 0.15);
+			tl.from('.lane', { opacity: 0, x: -20, stagger: 0.05, duration: 0.35 }, C.timeline + 0.5);
+			tl.to(playhead, { x: px(R.done), duration: sweepEnd - sweepStart, ease: 'none' }, sweepStart);
+			tl.to(
+				counter,
+				{
+					value: R.done,
+					duration: sweepEnd - sweepStart,
+					ease: 'none',
+					onUpdate: () => {
+						const seconds = Math.round(counter.value);
+						clock.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+					}
+				},
+				sweepStart
+			);
+			R.reproductions.forEach((repro, index) => {
+				const verdict = document.createElement('div');
+				verdict.className = 'verdict';
+				verdict.style.cssText = `left:${index * 820}px`;
+				const runs = repro.runs.replace(/[[\]]/g, '').split(' ').length;
+				verdict.innerHTML = `<code>${escape(repro.test.split('::')[1])}</code><p><span class="f">failed ${runs} of ${runs} runs on the change</span> · <span class="p">passed on the old code</span> · <span class="p">passed with the fix</span></p>`;
+				gantt.append(verdict);
+				appear(verdict, C.verdicts[index]);
+			});
+
+			const V = C.verify;
+			document.getElementById('suite').innerHTML = R.suite.tests
+				.map(
+					(test) =>
+						`<div class="${test === 'test_clear' ? 'hit' : ''}"><b>✓</b>${escape(test)}</div>`
+				)
+				.join('');
+			document.getElementById('suite-verdict').innerHTML = R.suite.ok
+				? `<b style="color:#5fd26d">${R.suite.tests.length} of ${R.suite.tests.length} passed.</b> They would pass in CI, and the bug gets through.`
+				: 'Some failed.';
+			const proof = R.reproductions[R.reproductions.length - 1];
+			document.getElementById('new-test').textContent = proof.test.split('/').pop();
+			appear('#verify h1', V + 0.15);
+			appear('#testing', V + 0.4);
+			tl.from('#suite div', { opacity: 0, x: -10, duration: 0.2, stagger: 0.12 }, V + 0.8);
+			appear('#suite-verdict', V + 3.4);
+			appear('#proving', V + 9.2);
+			tl.from('#proving .checks div', { x: -20, opacity: 0, duration: 0.3, stagger: 0.7 }, V + 9.8);
+
+			const views = {
+				opened: { conv: 'flex', files: 'none', review: 'none', ask: 'none' },
+				reviewed: { conv: 'flex', files: 'none', review: 'flex', ask: 'none' },
+				files: { conv: 'none', files: 'block', review: 'flex', ask: 'none' },
+				asked: { conv: 'flex', files: 'none', review: 'flex', ask: 'flex' }
+			};
+			const show = (name, at) =>
+				Object.entries(views[name]).forEach(([id, display]) =>
+					at === undefined ? gsap.set(`#${id}`, { display }) : tl.set(`#${id}`, { display }, at)
+				);
+			document.getElementById('summary').innerHTML = markdown(R.summary[0]);
+			const diff = [];
+			let oldLine = 0;
+			let newLine = 0;
+			for (const line of R.diff.split('\n')) {
+				const hunk = line.match(/^@@ -(\d+),\d+ \+(\d+),\d+ @@/);
+				if (hunk) {
+					oldLine = Number(hunk[1]);
+					newLine = Number(hunk[2]);
+					diff.push({ kind: 'hunk', text: line });
+				} else if (/^(diff|index|---|\+\+\+)/.test(line) || line === '') continue;
+				else if (line.startsWith('-')) diff.push({ kind: 'del', number: oldLine++, text: line });
+				else if (line.startsWith('+')) diff.push({ kind: 'add', number: newLine++, text: line });
+				else {
+					oldLine += 1;
+					diff.push({ kind: '', number: newLine++, text: line });
+				}
+			}
+			document.getElementById('adds').textContent =
+				`+${diff.filter((line) => line.kind === 'add').length}`;
+			document.getElementById('dels').textContent =
+				`−${diff.filter((line) => line.kind === 'del').length}`;
+			const [note] = R.notes;
+			const [lead, ...rest] = note.Body.split('\n');
+			const anchor = diff.findIndex(
+				(line) => line.kind !== 'del' && line.kind !== 'hunk' && line.number === note.Line
+			);
+			document.getElementById('diff').innerHTML = diff
+				.map(
+					(line, index) =>
+						`<div class="dl ${line.kind}"><span>${line.number ?? ''}</span><code>${escape(line.text) || ' '}</code></div>${
+							index === anchor
+								? `<div class="inline" id="note"><div class="box" style="margin:0"><img class="avatar" src="assets/brand/eyeful-rounded.png" alt="" /><div class="frame"><header><b>eyeful</b><span class="bot">bot</span> commented on line ${note.Line}</header><div class="ghbody"><p><b>${inline(lead)}</b></p>${markdown(rest.join('\n'))}</div></div></div></div>`
+								: ''
+						}`
+				)
+				.join('');
+
+			const page = document.getElementById('page');
+			const cursor = document.getElementById('cursor');
+			const spotOf = (name, selector) => {
+				show(name);
+				const box = document.querySelector(selector).getBoundingClientRect();
+				const origin = page.getBoundingClientRect();
+				return {
+					x: box.left - origin.left,
+					y: box.top - origin.top,
+					bottom: box.bottom - origin.top
+				};
+			};
+			const merge = spotOf('opened', '#merge');
+			const review = spotOf('reviewed', '#review');
+			const tab = spotOf('reviewed', '#tab-files');
+			const send = spotOf('reviewed', '#send');
+			const input = spotOf('reviewed', '#typing');
+			const thread = spotOf('files', '#note');
+			const code = spotOf('files', '#note pre');
+			const suggestion = spotOf('files', '#note .suggest');
+			const button = spotOf('asked', '.mergebtn');
+			show('opened');
+
+			const scroll = (at, y, duration = 1) => tl.to(page, { y: -y, duration, ease }, at);
+			const pointAt = (at, spot, scrolled, dx = 50, dy = 18) =>
+				tl.to(
+					cursor,
+					{ x: 40 + spot.x + dx, y: 72 + spot.y - scrolled + dy, duration: 0.7, ease },
+					at
+				);
+			const click = (at) =>
+				tl.to(cursor, { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 }, at);
+			gsap.set(cursor, { x: 1500, y: 820 });
+			tl.from('#browser', { y: 40, opacity: 0, duration: 0.6, ease: 'power3.out' }, G);
+			tl.to('.spin', { rotation: 360 * 8, duration: 7, ease: 'none' }, G + 0.4);
+			scroll(G + 3, merge.y - 560, 1.2);
+			tl.to('#pending', { opacity: 0, duration: 0.25 }, G + 7.3);
+			tl.to('#posted', { opacity: 1, duration: 0.25 }, G + 7.3);
+			show('reviewed', G + 7.5);
+			tl.set(page, { y: -(merge.y - 560) - (review.bottom - review.y + 26) }, G + 7.5);
+			tl.from('#review', { opacity: 0, y: 30, duration: 0.5 }, G + 7.6);
+			scroll(G + 8.2, review.y - 40, 1.3);
+			pointAt(G + 14.6, tab, review.y - 40);
+			click(G + 15.4);
+			show('files', G + 15.6);
+			tl.set('#tab-conv', { attr: { class: '' } }, G + 15.6);
+			tl.set('#tab-files', { attr: { class: 'on' } }, G + 15.6);
+			tl.set(page, { y: 0 }, G + 15.6);
+			tl.to(cursor, { x: 1760, y: 500, duration: 0.7, ease }, G + 16);
+			scroll(G + 16.6, thread.y - 330, 1.2);
+			scroll(G + 20.1, code.y - 170, 1.3);
+			scroll(G + 25.1, Math.min(suggestion.y - 120, thread.bottom - 840), 1.3);
+			show('reviewed', G + 30.4);
+			tl.set('#tab-conv', { attr: { class: 'on' } }, G + 30.4);
+			tl.set('#tab-files', { attr: { class: '' } }, G + 30.4);
+			tl.set(page, { y: -(input.y - 520) }, G + 30.4);
+			const typed = '/eyeful';
+			[...typed].forEach((_, index) =>
+				tl.set('#typing', { textContent: typed.slice(0, index + 1) }, G + 31.2 + index * 0.1)
+			);
+			pointAt(G + 31.9, send, input.y - 520, 30, 14);
+			click(G + 32.7);
+			show('asked', G + 32.9);
+			tl.set('#typing', { innerHTML: '<span>Add a comment</span>' }, G + 32.9);
+			tl.from('#ask', { opacity: 0, y: 20, duration: 0.35 }, G + 32.9);
+			tl.set('#posted', { opacity: 0 }, G + 33.3);
+			tl.set('#pending', { opacity: 1 }, G + 33.3);
+			tl.to('.spin', { rotation: 360 * 16, duration: 8, ease: 'none' }, G + 33.3);
+			pointAt(G + 36.2, button, input.y - 520, 60, 16);
+
+			const rows = [
+				[
+					'How a finding is checked',
+					['y', 'Reproduced in a cloud sandbox'],
+					['n', 'Another agent reads the code'],
+					['n', 'Re-read by a reflection pass; nothing runs'],
+					['y', 'A test it runs on the change, the old code and the fix']
+				],
+				[
+					'Checked on the code before the change',
+					['u', 'Not published'],
+					['n', 'No, nothing runs'],
+					['n', 'No, nothing runs'],
+					['y', 'Yes: a bug that was already there never blocks']
+				],
+				[
+					'The suggested fix is tested',
+					['n', 'No fixes are given'],
+					['n', 'No, the fix is text'],
+					['n', 'No, nothing runs'],
+					['y', 'Yes, with the same test and the existing tests']
+				],
+				[
+					'Who picks the reviewers',
+					['u', 'Not published'],
+					['u', 'You pick a profile'],
+					['u', 'Rules match files'],
+					['y', 'A planner groups the change by intent']
+				],
+				[
+					'Where it runs',
+					['u', "Anthropic's cloud"],
+					['u', 'Inside the reviewed repository'],
+					['u', 'Your machine, CI jobs, IDE plugins'],
+					['y', 'Your machine with your agent, or a sandbox per pull request']
+				]
+			];
+			const icon = { y: '✓', n: '✕', u: '·' };
+			document.getElementById('table').innerHTML =
+				`<tr><th></th><th>Claude Code ultrareview</th><th>revmux</th><th>Open Code Review</th><th class="me">eyeful</th></tr>${rows
+					.map(
+						([name, ...cells]) =>
+							`<tr><td>${name}</td>${cells.map(([kind, text], index) => `<td class="${index === 3 ? 'me' : ''}"><i class="${kind}">${icon[kind]}</i>${escape(text)}</td>`).join('')}</tr>`
+					)
+					.join('')}`;
+			const K = C.compare;
+			appear(['#compare h1', '#compare tr:first-child'], K + 0.15, 0.15);
+			tl.from(
+				'#compare tr:not(:first-child)',
+				{ opacity: 0, y: 16, duration: 0.35, stagger: 0.35 },
+				K + 0.6
+			);
+			appear('#table-source', K + 2.4);
+			const table = document.getElementById('table');
+			const rowMark = document.createElement('div');
+			rowMark.className = 'row-mark';
+			document.getElementById('compare').append(rowMark);
+			[
+				[1, K + 0.8, 4.6],
+				[2, K + 5.6, 2.7],
+				[3, K + 8.3, 2.9],
+				[5, K + 11.2, 5.2]
+			].forEach(([index, at, hold]) => {
+				const tr = table.rows[index];
+				tl.set(rowMark, { top: 170 + tr.offsetTop - 2, height: tr.offsetHeight + 4 }, at);
+				tl.to(rowMark, { opacity: 1, duration: 0.2 }, at);
+				tl.to(rowMark, { opacity: 0, duration: 0.2 }, at + hold - 0.2);
+			});
+
+			const stops = [
+				['the fix broke another test', 19],
+				['it also failed on the old code', 11],
+				["the fix didn't make it pass", 4],
+				['it failed for a different reason', 2],
+				["it didn't fail every time", 1]
+			];
+			const list = document.getElementById('stops');
+			stops.forEach(([name, count]) => {
+				const stop = document.createElement('div');
+				stop.className = 'stop';
+				stop.innerHTML = `<span>${name}</span><i style="width:${count * 30}px"></i><b>${count}</b>`;
+				list.append(stop);
+			});
+			const E = C.results;
+			appear(['#results h1', '#results > .small'], E + 0.15, 0.15);
+			tl.from(
+				'#stack div',
+				{ scaleX: 0, duration: 0.8, stagger: 0.4, ease: 'power2.out' },
+				E + 0.8
+			);
+			appear('#stack-labels span', E + 1.6, 0.4);
+			appear('#stops h3', E + 5.8);
+			tl.from('.stop i', { scaleX: 0, duration: 0.5, stagger: 0.2, ease: 'power2.out' }, E + 6.1);
+			tl.from('.stop span, .stop b', { opacity: 0, duration: 0.3, stagger: 0.1 }, E + 6.1);
+			appear('#cost', E + 9.6);
+
+			appear(
+				['#end img', '#end .name', '#end .try', '#end pre', '#end .links'],
+				C.end + 0.15,
+				0.15
+			);
+			tl.to('#root', { opacity: 0, duration: 0.8 }, C.length - 0.8);
+			tl.set({}, {}, C.length);
+
+			window.__timelines = window.__timelines || {};
+			window.__timelines['main'] = tl;
+		</script>
+	</body>
+</html>

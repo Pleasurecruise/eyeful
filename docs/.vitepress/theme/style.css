@@ -4,7 +4,7 @@
 
 .vp-doc div[class*='language-'] pre,
 .vp-doc table,
-.vp-doc .mermaid,
+.vp-doc div.mermaid,
 .VPSidebar,
 .VPDocAsideOutline {
 	scrollbar-width: thin;
@@ -21,7 +21,7 @@
 	background-color: var(--vp-c-bg);
 }
 
-.vp-doc .mermaid {
+.vp-doc div.mermaid {
 	margin: 20px 0;
 	padding: 20px 16px;
 	overflow-x: auto;
@@ -29,14 +29,14 @@
 	background-color: var(--vp-c-bg-alt);
 }
 
-.vp-doc .mermaid svg {
+.vp-doc div.mermaid svg {
 	display: block;
 	max-width: 100%;
 	height: auto;
 	margin: 0 auto;
 }
 
-.vp-doc .mermaid :is(p, span, div) {
+.vp-doc div.mermaid :is(p, span, div) {
 	margin: 0;
 	line-height: 1.5;
 }
@@ -53,12 +53,12 @@
 }
 
 @media (max-width: 639px) {
-	.vp-doc .mermaid {
+	.vp-doc div.mermaid {
 		margin: 20px -24px;
 		border-radius: 0;
 	}
 
-	.vp-doc .mermaid svg {
+	.vp-doc div.mermaid svg {
 		max-width: none;
 	}
 }

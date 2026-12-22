@@ -13,7 +13,9 @@ const ignorePatterns = [
 	'apps/desktop/bin/**',
 	'workflow/prompts/skills/**',
 	'workflow/prompts/skills-lock.json',
-	'workflow/pulls/core.js'
+	'workflow/pulls/core.js',
+	'apps/video/footage/*.js',
+	'apps/video/.hyperframes/**'
 ];
 
 export default defineConfig({

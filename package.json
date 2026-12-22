@@ -4,7 +4,6 @@
 	"license": "AGPL-3.0-only",
 	"type": "module",
 	"devDependencies": {
-		"@typescript/native": "npm:typescript@7.0.2",
 		"vite-plus": "catalog:"
 	}
 }

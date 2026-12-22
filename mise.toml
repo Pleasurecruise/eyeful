@@ -8,7 +8,7 @@ python = "latest"
 [env]
 _.file = { path = ".env", redact = true }
 _.path = ".tools/bin"
-DOCS_URL = "https://github.you-find.me/"
+DOCS_URL = "https://github.yiming1234.cn/eyeful/"
 
 [tasks.setup]
 description = "Install Go and pnpm dependencies"
@@ -43,7 +43,7 @@ run = """
 set -e
 tmp=$(mktemp -d)
 cp workflow/prompts/skills-lock.json "$tmp/"
-(cd "$tmp" && git init -q && npx --yes skills@1.7.0 experimental_install -y)
+(cd "$tmp" && git init -q && npx --yes skills@1.12.2 install)
 rm -rf workflow/prompts/skills
 cp -R "$tmp/.agents/skills" workflow/prompts/skills
 rm -rf "$tmp"

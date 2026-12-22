@@ -1,0 +1,20 @@
+window.CUTS = {
+	length: 212,
+	problem: 4.5,
+	how: 15,
+	local: 33,
+	change: 36,
+	review: 43.8,
+	timeline: 69,
+	sweep: [71, 80.5],
+	verdicts: [81, 81.8],
+	verify: 83,
+	maintainer: 97,
+	workflow: 100,
+	github: 114.7,
+	agent: 156.7,
+	session: 159.7,
+	compare: 175.3,
+	results: 192.3,
+	end: 205.3
+};
