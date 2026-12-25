@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/Pleasurecruise/eyeful/actions/workflows/ci.yml"><img src="https://github.com/Pleasurecruise/eyeful/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.yiming1234.cn/eyeful/"><img src="https://img.shields.io/badge/docs-eyeful-0a7ea4" alt="Docs"></a>
+  <a href="https://github.yiming1234.cn/"><img src="https://img.shields.io/badge/docs-eyeful-0a7ea4" alt="Docs"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="License: AGPL-3.0"></a>
   <img src="https://img.shields.io/badge/status-in%20development-orange" alt="Status: in development">
   <a href="https://github.com/Pleasurecruise/eyeful/stargazers"><img src="https://img.shields.io/github/stars/Pleasurecruise/eyeful?style=flat" alt="GitHub stars"></a>
@@ -102,7 +102,7 @@ When it finds no test command, nothing runs and a judge reads every finding. `--
 
 ## Documentation
 
-<https://github.yiming1234.cn/eyeful/>, starting with [Running locally](docs/LOCAL.md). The
+<https://github.yiming1234.cn/>, starting with [Running locally](docs/LOCAL.md). The
 [roadmap](docs/ROADMAP.md) says what each version delivers.
 
 ## License
