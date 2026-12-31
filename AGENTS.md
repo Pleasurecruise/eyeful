@@ -15,6 +15,12 @@ Follow [Code style](docs/STYLEGUIDE.md). The rules broken most often:
 - Run everything through mise: `dev`, `test`, `format`, `lint`, `generate`, `check`.
 - No comments except `TODO(area): …`; no single-caller helpers; no `any`.
 - Libraries are pinned exactly at their latest release; toolchains follow `latest`.
+- Do not add unit tests after the code is written. Prefer end-to-end tests of whole features that
+  leave a repeatable result. To test a part alone, first list how it can fail, then write the code.
+- Before adding complexity for a speculative or very unlikely race or security edge case, explain
+  the concrete failure, its likelihood and the cost, and get agreement.
+- Put a rule in types, lint or a test when it can be checked there. Keep prose for judgment calls,
+  and delete text that restates code.
 - Frontend commands go through Vite+ (`vp`); Go lint exceptions go in `.golangci.yml`, never inline.
 
 Update the owning document in the same change, and its translation in `docs/zh/`. Rewrite rather
